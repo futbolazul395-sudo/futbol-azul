@@ -4,75 +4,182 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#124C9B">
     <title>Fútbol Azul | Guatemala</title>
+    <link rel="icon" href="estadio.png" type="image/png">
 
     <style>
+        :root {
+            --azul: #124C9B;
+            --azul-oscuro: #071E41;
+            --azul-brillante: #1685E8;
+            --blanco: #FFFFFF;
+        }
+
         * {
             box-sizing: border-box;
         }
 
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #071426;
-            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #081D38;
+            color: var(--blanco);
         }
 
         header {
-            background: #0b1e36;
-            padding: 25px;
-            text-align: center;
-            border-bottom: 2px solid #d4af37;
+            background: var(--azul);
+            border-bottom: 5px solid var(--azul-oscuro);
         }
 
-        header h1 {
-            color: #d4af37;
-            letter-spacing: 4px;
+        .marca {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 25px 15px;
+        }
+
+        .logo {
+            width: 110px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .marca h1 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 2px;
         }
 
         nav {
             display: flex;
             justify-content: center;
-            flex-wrap: wrap;
-            gap: 25px;
+            gap: 10px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        nav::-webkit-scrollbar {
+            display: none;
         }
 
         nav a {
-            color: white;
+            color: var(--blanco);
             text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 16px 14px;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            transition: 0.2s;
+        }
+
+        nav a:hover,
+        nav a.activo {
+            background: rgba(255,255,255,0.08);
+            border-bottom-color: var(--azul-brillante);
         }
 
         .bienvenida {
             text-align: center;
-            padding: 80px 20px;
-            background: linear-gradient(135deg, #071426, #173b65);
+            padding: 75px 20px;
+            background: linear-gradient(
+                135deg,
+                #071E41,
+                #124C9B
+            );
         }
 
         .bienvenida h2 {
-            font-size: 38px;
-            color: #d4af37;
+            max-width: 850px;
+            margin: 0 auto 22px;
+            font-size: clamp(26px, 4vw, 42px);
+            line-height: 1.2;
+        }
+
+        .bienvenida p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 8px 0;
+        }
+
+        .subtitulo {
+            color: #BCD9FF;
         }
 
         .patrocinadores {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            max-width: 900px;
+            margin: auto;
+            padding: 30px 20px;
         }
 
         .patrocinador {
-            border: 1px dashed #d4af37;
-            padding: 35px;
-            width: 280px;
+            border: 1px dashed #4279B6;
+            background: #0D294D;
+            padding: 35px 15px;
             text-align: center;
-            border-radius: 10px;
+            border-radius: 12px;
+            color: #BCD9FF;
         }
 
         footer {
             text-align: center;
-            padding: 25px;
-            color: #aab8ca;
+            padding: 30px 15px;
+            color: #AAB8CA;
+            font-size: 13px;
+        }
+
+        /* Diseño para teléfonos */
+
+        @media (max-width: 600px) {
+
+            .marca {
+                padding: 18px 12px;
+                gap: 10px;
+            }
+
+            .logo {
+                width: 76px;
+            }
+
+            .marca h1 {
+                font-size: 24px;
+                letter-spacing: 1px;
+            }
+
+            nav {
+                justify-content: flex-start;
+                gap: 0;
+                padding: 0 8px;
+            }
+
+            nav a {
+                font-size: 13px;
+                padding: 15px 12px;
+            }
+
+            .bienvenida {
+                padding: 45px 20px;
+            }
+
+            .bienvenida p {
+                font-size: 14px;
+            }
+
+            .patrocinadores {
+                gap: 12px;
+                padding: 20px 15px;
+            }
+
+            .patrocinador {
+                padding: 28px 8px;
+                font-size: 13px;
+            }
         }
     </style>
 </head>
@@ -80,30 +187,47 @@
 <body>
 
     <header>
-        <h1>FÚTBOL AZUL</h1>
+        <div class="marca">
+            <img src="estadio.png"
+                 alt="Logo de Fútbol Azul"
+                 class="logo">
 
-        <nav>
-            <a href="#">Inicio</a>
+            <h1>FÚTBOL AZUL</h1>
+        </div>
+
+        <nav aria-label="Menú principal">
+            <a href="#" class="activo">Inicio</a>
             <a href="#">Partidos</a>
             <a href="#">Posiciones</a>
             <a href="#">Goleadores</a>
-            <a href="#">Estadísticas</a>
-            <a href="#">Clubes</a>
             <a href="#">Favoritos</a>
             <a href="#">Historia</a>
         </nav>
     </header>
 
-    <section class="bienvenida">
-        <h2>Bienvenidos a Fútbol Azul</h2>
-        <p>La pasión del fútbol guatemalteco en un solo lugar.</p>
-        <p>Resultados, estadísticas, noticias y mucho más.</p>
-    </section>
+    <main>
+        <section class="bienvenida">
 
-    <section class="patrocinadores">
-        <div class="patrocinador">Patrocinador 1</div>
-        <div class="patrocinador">Patrocinador 2</div>
-    </section>
+            <h2>Bienvenido a la Liga Nacional de Guatemala</h2>
+
+            <p>La pasión del fútbol guatemalteco en un solo lugar.</p>
+
+            <p class="subtitulo">
+                Resultados, estadísticas, noticias y mucho más.
+            </p>
+
+        </section>
+
+        <section class="patrocinadores">
+            <div class="patrocinador">
+                Patrocinador 1
+            </div>
+
+            <div class="patrocinador">
+                Patrocinador 2
+            </div>
+        </section>
+    </main>
 
     <footer>
         © 2026 Fútbol Azul | Guatemala
