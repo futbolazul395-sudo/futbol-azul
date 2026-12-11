@@ -249,6 +249,38 @@ footer {
     color: #FFFFFF;
     border-top: 1px solid #FFFFFF;
 }
+
+        * Logos de los patrocinadores */
+
+.patrocinador {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    border: none;
+    background: transparent;
+}
+
+.patrocinador img {
+    width: 100%;
+    max-width: 260px;
+    height: 110px;
+    object-fit: contain;
+}
+
+/* Patrocinadores en teléfonos */
+
+@media (max-width: 600px) {
+
+    .patrocinador {
+        padding: 5px;
+    }
+
+    .patrocinador img {
+        height: 85px;
+    }
+
+}
         
     </style>
 </head>
