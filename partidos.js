@@ -4,6 +4,7 @@
 
 const partidos = [
     {
+        id: 1,
         local: "Municipal",
         visitante: "Antigua GFC",
         marcador: "2 - 1",
@@ -13,6 +14,7 @@ const partidos = [
         torneo: "apertura"
     },
     {
+        id: 2,
         local: "Malacateco",
         visitante: "Guastatoya",
         marcador: "1 - 0",
@@ -21,6 +23,7 @@ const partidos = [
         torneo: "apertura"
     },
     {
+        id: 3,
         local: "Cobán Imperial",
         visitante: "Mixco",
         marcador: "VS",
@@ -30,6 +33,7 @@ const partidos = [
         torneo: "apertura"
     },
     {
+        id: 4,
         local: "Comunicaciones",
         visitante: "Xelajú MC",
         marcador: "0 - 0",
@@ -126,7 +130,7 @@ function mostrarPartidos() {
 
         tarjeta.querySelector(".detalles")
     .addEventListener("click", () => {
-        window.location.href = "detalle-partido.html";
+        window.location.href = "detalle-partido.html?id=" + partido.id;
     });
 
         lista.appendChild(tarjeta);
