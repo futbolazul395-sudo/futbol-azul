@@ -1,1 +1,300 @@
+/* FÚTBOL AZUL - DISEÑO DE PARTIDOS */
 
+:root {
+    --azul: #092D70;
+    --blanco: #FFFFFF;
+    --verde: #45E879;
+    --rojo: #FF6464;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--azul);
+    color: var(--blanco);
+    font-family: 'Roboto', Arial, sans-serif;
+}
+
+/* ENCABEZADO */
+
+header {
+    background: var(--azul);
+    border-bottom: 1px solid white;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 10px;
+}
+
+.marca img {
+    width: 80px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.marca h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+/* MENÚ */
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    max-width: 850px;
+    margin: auto;
+    gap: 5px;
+    padding: 10px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 16px 4px;
+    border-bottom: 3px solid transparent;
+    border-radius: 5px;
+}
+
+.menu a.activo {
+    border-bottom-color: white;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+.contenedor {
+    max-width: 850px;
+    margin: auto;
+    padding: 20px 15px;
+}
+
+.titulo-partidos {
+    text-align: center;
+    padding: 15px 0 25px;
+}
+
+.titulo-partidos h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.titulo-partidos p {
+    font-size: 15px;
+    margin: 8px 0;
+}
+
+/* SELECTOR DE TORNEO */
+
+.competicion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid white;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 20px;
+}
+
+.competicion label {
+    font-weight: 700;
+}
+
+.competicion select {
+    background: var(--azul);
+    color: white;
+    border: 1px solid white;
+    border-radius: 5px;
+    padding: 10px;
+    font-size: 15px;
+}
+
+/* FILTROS */
+
+.filtros {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.filtro {
+    background: transparent;
+    color: white;
+    border: 1px solid white;
+    border-radius: 6px;
+    padding: 12px 3px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.filtro.activo {
+    background: white;
+    color: var(--azul);
+}
+
+.aviso-prueba {
+    text-align: center;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/* TARJETAS DE PARTIDOS */
+
+.partido {
+    border: 1px solid white;
+    border-radius: 10px;
+    padding: 16px 12px;
+    margin-bottom: 15px;
+    background: var(--azul);
+}
+
+.estado {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.estado.vivo {
+    color: var(--verde);
+}
+
+.estado.finalizado {
+    color: var(--rojo);
+}
+
+.estado.proximo {
+    color: white;
+}
+
+/* EQUIPOS Y MARCADOR */
+
+.encuentro {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+}
+
+.equipo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    gap: 8px;
+}
+
+.equipo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.marcador {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* ESTADIO */
+
+.estadio {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 16px;
+    margin-bottom: 12px;
+}
+
+/* DETALLES DEL PARTIDO */
+
+.detalles {
+    display: block;
+    width: 100%;
+    background: transparent;
+    color: white;
+    border: none;
+    border-top: 1px solid white;
+    padding: 12px 0 0;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    border-top: 1px solid white;
+    text-align: center;
+    padding: 25px 10px;
+    font-size: 13px;
+}
+
+/* DISEÑO PARA TELÉFONOS */
+
+@media (max-width: 600px) {
+
+    .menu {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .marca h1 {
+        font-size: 25px;
+    }
+
+    .marca img {
+        width: 75px;
+    }
+
+    .menu a {
+        font-size: 14px;
+        padding: 14px 3px;
+    }
+
+    .titulo-partidos h2 {
+        font-size: 36px;
+    }
+
+    .contenedor {
+        padding: 15px 12px;
+    }
+
+    .filtro {
+        font-size: 12px;
+    }
+
+    .equipo {
+        font-size: 14px;
+    }
+
+    .equipo img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .marcador {
+        font-size: 38px;
+    }
+}
