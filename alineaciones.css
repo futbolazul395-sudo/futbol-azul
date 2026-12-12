@@ -1,1 +1,198 @@
+/* ALINEACIONES - FÚTBOL AZUL */
 
+.alineacion-cancha {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    aspect-ratio: 2 / 3;
+    margin: 20px auto;
+    background: repeating-linear-gradient(
+        to bottom,
+        #218C36 0%,
+        #218C36 10%,
+        #279B40 10%,
+        #279B40 20%
+    );
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Líneas de la cancha */
+
+.lineas-cancha {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* Jugadores */
+
+.jugador-cancha {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 20%;
+    text-align: center;
+    color: #FFFFFF;
+    z-index: 2;
+}
+
+.camiseta-jugador {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    margin: auto;
+}
+
+.camiseta-jugador svg {
+    width: 100%;
+    height: 100%;
+}
+
+.nombre-jugador {
+    display: inline-block;
+    font-family: 'Roboto', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    padding: 3px 5px;
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 4px;
+}
+
+/* Iconos de acontecimientos */
+
+.eventos-jugador {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    display: flex;
+    gap: 2px;
+    font-size: 13px;
+}
+
+.evento-jugador {
+    background: #FFFFFF;
+    color: #092D70;
+    border-radius: 50%;
+    min-width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Equipos y formaciones */
+
+.formacion-equipo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 5px;
+    color: #FFFFFF;
+}
+
+.formacion-equipo strong {
+    font-size: 18px;
+}
+
+.formacion-tactica {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+/* Información adicional */
+
+.bloque-alineaciones {
+    background: #092D70;
+    border: 1px solid #FFFFFF;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 20px;
+    color: #FFFFFF;
+}
+
+.bloque-alineaciones h3 {
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 23px;
+    margin: 5px 0 20px;
+}
+
+.columnas-equipos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.lista-jugadores {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.lista-jugadores li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    font-size: 13px;
+}
+
+.dorsal-jugador {
+    font-weight: 800;
+    margin-right: 7px;
+}
+
+/* Leyenda de iconos */
+
+.leyenda-alineaciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px 0;
+    font-size: 12px;
+    color: #FFFFFF;
+}
+
+/* Adaptación para teléfonos */
+
+@media (max-width: 600px) {
+
+    .camiseta-jugador {
+        width: 34px;
+        height: 34px;
+    }
+
+    .nombre-jugador {
+        font-size: 10px;
+        padding: 2px 3px;
+    }
+
+    .eventos-jugador {
+        font-size: 10px;
+        right: -7px;
+    }
+
+    .evento-jugador {
+        min-width: 14px;
+        height: 14px;
+    }
+
+    .formacion-equipo strong {
+        font-size: 15px;
+    }
+
+    .formacion-tactica {
+        font-size: 22px;
+    }
+
+    .lista-jugadores li {
+        font-size: 12px;
+    }
+
+    .bloque-alineaciones {
+        padding: 10px;
+    }
+}
