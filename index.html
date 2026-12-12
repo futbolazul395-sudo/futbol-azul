@@ -563,7 +563,10 @@ function abrirPatrocinador(numero) {
         empresa.descripcion;
 
     document.getElementById("telefonoEmpresa").textContent =
-        "WhatsApp: +" + empresa.whatsapp;
+        "WhatsApp: +" + empresa.whatsapp.replace(
+    /^(\d{3})(\d{4})(\d{4})$/,
+    "$1 $2-$3"
+);
 
     document.getElementById("horarioEmpresa").textContent =
         "Horario: " + empresa.horario;
