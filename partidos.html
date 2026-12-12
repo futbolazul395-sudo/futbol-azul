@@ -1,1 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
+    <title>Partidos | Fútbol Azul</title>
+
+    <link rel="icon" href="estadio.png">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="partidos.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="marca">
+            <img src="estadio.png" alt="Logo Fútbol Azul">
+            <h1>FÚTBOL AZUL</h1>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html">Inicio</a>
+            <a href="partidos.html" class="activo"
+               aria-current="page">Partidos</a>
+            <a href="#" aria-disabled="true">Posiciones</a>
+            <a href="#" aria-disabled="true">Goleadores</a>
+            <a href="#" aria-disabled="true">Favoritos</a>
+            <a href="#" aria-disabled="true">Historia</a>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="titulo-partidos">
+            <h2>PARTIDOS</h2>
+            <p>Liga Nacional de Guatemala</p>
+        </section>
+
+        <section class="competicion">
+            <label for="torneo">TORNEO</label>
+
+            <select id="torneo">
+                <option value="apertura">Apertura</option>
+                <option value="clausura">Clausura</option>
+            </select>
+        </section>
+
+        <section class="filtros">
+            <button class="filtro activo"
+                    data-filtro="todos">
+                Todos
+            </button>
+
+            <button class="filtro"
+                    data-filtro="vivo">
+                En vivo
+            </button>
+
+            <button class="filtro"
+                    data-filtro="proximo">
+                Próximos
+            </button>
+
+            <button class="filtro"
+                    data-filtro="finalizado">
+                Finalizados
+            </button>
+        </section>
+
+        <p class="aviso-prueba">
+            Demostración - Datos de prueba
+        </p>
+
+        <section id="lista-partidos"
+                 aria-label="Lista de partidos">
+            <p>Preparando partidos...</p>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 Fútbol Azul | Guatemala
+    </footer>
+
+    <script src="partidos.js"></script>
+
+</body>
+</html>
