@@ -125,12 +125,9 @@ function mostrarPartidos() {
         `;
 
         tarjeta.querySelector(".detalles")
-            .addEventListener("click", () => {
-                alert(
-                    "Próximamente: alineaciones, goles, " +
-                    "tarjetas y estadísticas del partido."
-                );
-            });
+    .addEventListener("click", () => {
+        window.location.href = "detalle-partido.html";
+    });
 
         lista.appendChild(tarjeta);
     });
