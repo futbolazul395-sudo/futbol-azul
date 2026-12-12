@@ -318,6 +318,63 @@ footer {
     }
 
 }
+
+        /* Ventana de patrocinadores */
+
+.ventana-patrocinador {
+    width: 85%;
+    max-width: 400px;
+    padding: 25px;
+    border: 1px solid white;
+    border-radius: 15px;
+    background: #092D70;
+    color: white;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.ventana-patrocinador::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.ventana-patrocinador img {
+    width: 180px;
+    height: 120px;
+    object-fit: contain;
+}
+
+.ventana-patrocinador p {
+    line-height: 1.6;
+}
+
+.boton-contacto {
+    display: block;
+    padding: 14px;
+    margin: 12px 0;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.boton-whatsapp {
+    background: #128C4A;
+}
+
+.boton-ubicacion {
+    border: 1px solid white;
+    background: #092D70;
+}
+
+.cerrar-patrocinador {
+    background: white;
+    color: #092D70;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
         
     </style>
 </head>
@@ -360,12 +417,16 @@ footer {
 
     <div class="patrocinador">
         <img src="patrocinador1.png"
-             alt="Patrocinador 1">
+             alt="CELUXSA"
+             onclick="abrirPatrocinador(0)"
+             style="cursor: pointer;">
     </div>
 
     <div class="patrocinador">
         <img src="patrocinador2.png"
-             alt="Patrocinador 2">
+             alt="CALLE REAL"
+             onclick="abrirPatrocinador(1)"
+             style="cursor: pointer;">
     </div>
 
 </section>
@@ -394,6 +455,110 @@ footer {
     <footer>
         © 2026 Fútbol Azul | Guatemala
     </footer>
+
+    <dialog id="ventanaPatrocinador"
+        class="ventana-patrocinador">
+
+    <img id="logoEmpresa" alt="Logo">
+
+    <h2 id="nombreEmpresa"></h2>
+
+    <p id="descripcionEmpresa"></p>
+
+    <p id="telefonoEmpresa"></p>
+
+    <p id="horarioEmpresa"></p>
+
+    <a id="enlaceWhatsApp"
+       class="boton-contacto boton-whatsapp"
+       target="_blank"
+       rel="noopener noreferrer">
+        Contactar por WhatsApp
+    </a>
+
+    <a id="enlaceUbicacion"
+       class="boton-contacto boton-ubicacion"
+       target="_blank"
+       rel="noopener noreferrer">
+        Ver ubicación en Google Maps
+    </a>
+
+    <button class="cerrar-patrocinador"
+            onclick="cerrarPatrocinador()">
+        Cerrar
+    </button>
+
+</dialog>
+
+<script>
+
+/* INFORMACIÓN DE LOS PATROCINADORES */
+
+const empresas = [
+
+    {
+        nombre: "CELUXSA",
+        logo: "patrocinador1.png",
+        descripcion: "Venta de materiales eléctricos",
+        whatsapp: "50244810143",
+        horario: "Lunes a sábado",
+        ubicacion: "https://www.google.com/maps?q=14.2895417,-91.365703"
+    },
+
+    {
+        nombre: "CALLE REAL",
+        logo: "patrocinador2.png",
+        descripcion: "Ferretería",
+        whatsapp: "50255738932",
+        horario: "Lunes a sábado",
+        ubicacion: "https://www.google.com/maps?q=14.2873441,-91.3627868"
+    }
+
+];
+
+/* ABRIR INFORMACIÓN */
+
+function abrirPatrocinador(numero) {
+
+    const empresa = empresas[numero];
+
+    document.getElementById("logoEmpresa").src =
+        empresa.logo;
+
+    document.getElementById("logoEmpresa").alt =
+        empresa.nombre;
+
+    document.getElementById("nombreEmpresa").textContent =
+        empresa.nombre;
+
+    document.getElementById("descripcionEmpresa").textContent =
+        empresa.descripcion;
+
+    document.getElementById("telefonoEmpresa").textContent =
+        "WhatsApp: +" + empresa.whatsapp;
+
+    document.getElementById("horarioEmpresa").textContent =
+        "Horario: " + empresa.horario;
+
+    document.getElementById("enlaceWhatsApp").href =
+        "https://wa.me/" + empresa.whatsapp;
+
+    document.getElementById("enlaceUbicacion").href =
+        empresa.ubicacion;
+
+    document.getElementById("ventanaPatrocinador").showModal();
+
+}
+
+/* CERRAR INFORMACIÓN */
+
+function cerrarPatrocinador() {
+
+    document.getElementById("ventanaPatrocinador").close();
+
+}
+
+</script>
 
 </body>
 </html>
