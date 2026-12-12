@@ -69,19 +69,129 @@ const alineacionPrueba = {
 };
 
 
-/* ICONOS DE LOS JUGADORES */
+/* ICONOS DEPORTIVOS PERSONALIZADOS */
 
 const iconosAlineacion = {
-    gol: "⚽",
-    amarilla: "🟨",
-    roja: "🟥",
-    asistencia: "Ⓐ",
-    lesion: "✚",
-    cambio: "🔄"
+
+    gol: `
+        <svg viewBox="0 0 48 40"
+             width="16" height="16"
+             style="max-width:18px;max-height:18px;vertical-align:middle">
+
+            <circle cx="24" cy="20" r="16"
+                    fill="white" stroke="#263344"/>
+
+            <path
+                d="M24 12 32 18 29 27 19 27 16 18Z
+                   M17 5 24 9 31 5
+                   M9 13 13 20 9 27
+                   M39 13 35 20 39 27
+                   M16 33 24 29 32 33"
+                fill="#17212d"
+                stroke="#17212d"
+                stroke-width="2"/>
+        </svg>
+    `,
+
+    asistencia: `
+        <svg viewBox="0 0 48 40"
+             width="16" height="16"
+             style="max-width:18px;max-height:18px;vertical-align:middle">
+
+            <path
+                d="M5 8 18 9 21 19 29 23 40 25
+                   Q46 27 44 32 H5 Q2 30 4 23Z"
+                fill="#263344"
+                stroke="#8190a3"/>
+
+            <path
+                d="M5 28 Q24 30 44 28 V33 H5Z"
+                fill="#8190a3"/>
+
+            <path
+                d="M9 33V36 M17 33V36
+                   M34 33V36 M41 33V36"
+                stroke="#263344"
+                stroke-width="3.5"
+                stroke-linecap="round"/>
+
+            <path
+                d="M19 17 24 15
+                   M22 21 27 19
+                   M26 24 31 22"
+                stroke="white"
+                stroke-width="2"/>
+        </svg>
+    `,
+
+    amarilla: `
+        <svg viewBox="0 0 48 40"
+             width="16" height="16"
+             style="max-width:18px;max-height:18px;vertical-align:middle">
+
+            <rect x="13" y="5"
+                  width="22" height="30"
+                  rx="2"
+                  fill="#FFDA26"
+                  stroke="#A88B00"/>
+        </svg>
+    `,
+
+    roja: `
+        <svg viewBox="0 0 48 40"
+             width="16" height="16"
+             style="max-width:18px;max-height:18px;vertical-align:middle">
+
+            <rect x="13" y="5"
+                  width="22" height="30"
+                  rx="2"
+                  fill="#F03240"
+                  stroke="#A51C28"/>
+        </svg>
+    `,
+
+    lesion: `
+        <svg viewBox="0 0 48 40"
+             width="16" height="16"
+             style="max-width:18px;max-height:18px;vertical-align:middle">
+
+            <circle cx="24" cy="20" r="17"
+                    fill="white"/>
+
+            <path d="M24 10V30 M14 20H34"
+                  stroke="#E33143"
+                  stroke-width="7"/>
+        </svg>
+    `,
+
+    cambio: `
+        <svg viewBox="0 0 48 40"
+             width="16" height="16"
+             style="max-width:18px;max-height:18px;vertical-align:middle">
+
+            <path
+                d="M5 12H39L30 4 M39 12 30 20"
+                fill="none"
+                stroke="#168444"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+
+            <path
+                d="M43 28H9L18 20 M9 28 18 36"
+                fill="none"
+                stroke="#E33143"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+        </svg>
+    `
 };
 
 
-/* DISEÑO DE CAMISETAS DEPORTIVAS */
+/* CAMISETAS DEPORTIVAS PROFESIONALES */
+
+let contadorCamisetas = 0;
 
 function crearCamiseta(numero, equipo, portero) {
 
@@ -97,60 +207,146 @@ function crearCamiseta(numero, equipo, portero) {
         ? "#222222"
         : equipo.dorsalColor;
 
+    const id = `camiseta-${++contadorCamisetas}`;
+
     return `
-        <svg viewBox="0 0 100 100">
+        <svg viewBox="0 0 110 108">
 
-            <path
-                d="M32 8 L12 18 L2 40
-                   L20 50 L28 38
-                   L28 91 Q50 96 72 91
-                   L72 38 L80 50 L98 40
-                   L88 18 L68 8
-                   Q50 24 32 8 Z"
-                fill="${color}"
-                stroke="#17202A"
-                stroke-width="2"
-            />
+            <defs>
+                <linearGradient id="${id}"
+                    x1="0" y1="0"
+                    x2="1" y2="0.3">
 
-            <path
-                d="M32 8 Q50 30 68 8
-                   L62 6 Q50 19 38 6 Z"
-                fill="${detalles}"
-            />
+                    <stop offset="0"
+                          stop-color="#000000"
+                          stop-opacity=".24"/>
 
-            <path
-                d="M2 40 L20 50 L24 44
-                   L5 34 Z
-                   M98 40 L80 50 L76 44
-                   L95 34 Z"
-                fill="${detalles}"
-            />
+                    <stop offset=".48"
+                          stop-color="#FFFFFF"
+                          stop-opacity=".15"/>
 
-            <path
-                d="M32 38 L32 88
-                   M68 38 L68 88"
-                stroke="${detalles}"
-                stroke-width="3"
-                opacity="0.45"
-            />
+                    <stop offset="1"
+                          stop-color="#000000"
+                          stop-opacity=".16"/>
 
-            <path
-                d="M15 20 L29 13
-                   M85 20 L71 13"
-                stroke="${detalles}"
-                stroke-width="4"
-            />
+                </linearGradient>
+            </defs>
 
-            <text
-                x="50"
-                y="67"
-                text-anchor="middle"
-                font-size="34"
-                font-family="Arial"
-                font-weight="900"
-                fill="${dorsalColor}">
-                ${numero}
-            </text>
+            <g transform="translate(55 48)">
+
+                <!-- SOMBRA -->
+
+                <path
+                    d="M-16 -40
+                       L-37 -31
+                       L-51 -5
+                       L-31 8
+                       L-23 -4
+                       L-25 49
+                       Q0 54 25 49
+                       L23 -4
+                       L31 8
+                       L51 -5
+                       L37 -31
+                       L16 -40
+                       Q0 -30 -16 -40Z"
+
+                    fill="#000000"
+                    opacity=".22"
+                    transform="translate(1 3)"
+                />
+
+                <!-- CUERPO DE LA CAMISETA -->
+
+                <path
+                    d="M-16 -40
+                       L-37 -31
+                       L-51 -5
+                       L-31 8
+                       L-23 -4
+                       L-25 49
+                       Q0 54 25 49
+                       L23 -4
+                       L31 8
+                       L51 -5
+                       L37 -31
+                       L16 -40
+                       Q0 -30 -16 -40Z"
+
+                    fill="${color}"
+                    stroke="${detalles}"
+                    stroke-width="1.2"
+                    stroke-linejoin="round"
+                />
+
+                <!-- ILUMINACIÓN Y VOLUMEN -->
+
+                <path
+                    d="M-16 -40
+                       L-37 -31
+                       L-51 -5
+                       L-31 8
+                       L-23 -4
+                       L-25 49
+                       Q0 54 25 49
+                       L23 -4
+                       L31 8
+                       L51 -5
+                       L37 -31
+                       L16 -40
+                       Q0 -30 -16 -40Z"
+
+                    fill="url(#${id})"
+                />
+
+                <!-- CUELLO -->
+
+                <path
+                    d="M-16 -40
+                       Q0 -15 16 -40
+                       Q0 -30 -16 -40Z"
+
+                    fill="${detalles}"
+                />
+
+                <!-- BORDES DE LAS MANGAS -->
+
+                <path
+                    d="M-49 -9 L-29 4
+                       M49 -9 L29 4"
+
+                    stroke="${detalles}"
+                    stroke-width="4"
+                />
+
+                <!-- COSTURAS -->
+
+                <path
+                    d="M-25 -29 L-23 -4 L-25 46
+                       M25 -29 L23 -4 L25 46
+                       M-20 44 Q0 48 20 44"
+
+                    fill="none"
+                    stroke="${detalles}"
+                    opacity=".35"
+                />
+
+                <!-- DORSAL -->
+
+                <text
+                    x="0"
+                    y="20"
+                    font-size="32"
+                    font-weight="800"
+                    font-family="Barlow Condensed, Arial, sans-serif"
+                    fill="${dorsalColor}"
+                    text-anchor="middle">
+
+                    ${numero}
+
+                </text>
+
+            </g>
 
         </svg>
     `;
@@ -196,16 +392,23 @@ function crearLineasCancha() {
                 <path d="M160 513 Q200 472 240 513"/>
 
                 <path d="M12 25 Q25 25 25 12"/>
+
                 <path d="M375 12 Q375 25 388 25"/>
+
                 <path d="M12 575 Q25 575 25 588"/>
+
                 <path d="M375 588 Q375 575 388 575"/>
 
             </g>
 
             <g fill="white">
+
                 <circle cx="200" cy="300" r="3"/>
+
                 <circle cx="200" cy="65" r="3"/>
+
                 <circle cx="200" cy="535" r="3"/>
+
             </g>
 
         </svg>
@@ -222,7 +425,9 @@ function crearJugador(jugador, equipo, x, y, portero) {
     const iconos = eventos.map(evento => `
         <span class="evento-jugador"
               title="${evento}">
+
             ${iconosAlineacion[evento] || ""}
+
         </span>
     `).join("");
 
@@ -235,13 +440,17 @@ function crearJugador(jugador, equipo, x, y, portero) {
                 ${crearCamiseta(numero, equipo, portero)}
 
                 <div class="eventos-jugador">
+
                     ${iconos}
+
                 </div>
 
             </div>
 
             <span class="nombre-jugador">
+
                 ${nombre}
+
             </span>
 
         </div>
@@ -264,7 +473,7 @@ function distribuirEquipo(equipo, visitante) {
     lineas.forEach((cantidad, fila) => {
 
         const distancia =
-            36 / (lineas.length - 1);
+            33 / (lineas.length - 1);
 
         const y = visitante
             ? 93 - fila * distancia
@@ -290,6 +499,7 @@ function distribuirEquipo(equipo, visitante) {
             }
 
             indice++;
+
         }
 
     });
@@ -304,21 +514,27 @@ function crearSuplentes(equipo) {
 
     return `
         <div>
+
             <strong>${equipo.nombre}</strong>
 
             <ul class="lista-jugadores">
 
                 ${equipo.suplentes.map(jugador => `
                     <li>
+
                         <span class="dorsal-jugador">
+
                             ${jugador[0]}
+
                         </span>
 
                         ${jugador[1]}
+
                     </li>
                 `).join("")}
 
             </ul>
+
         </div>
     `;
 }
@@ -338,15 +554,17 @@ function crearBajas(equipo) {
                 ${equipo.bajas.length
                     ? equipo.bajas.map(jugador => `
                         <li>
+
                             ${jugador[1] === "Lesionado"
-                                ? "✚"
-                                : "🟥"}
+                                ? iconosAlineacion.lesion
+                                : iconosAlineacion.roja}
 
                             ${jugador[0]}
 
                             <br>
 
                             ${jugador[1]}
+
                         </li>
                     `).join("")
                     : "<li>Sin datos disponibles</li>"
@@ -374,14 +592,21 @@ function mostrarAlineaciones(datos = alineacionPrueba) {
     contenedor.innerHTML = `
 
         <p style="text-align:center; font-size:12px;">
+
             Demostración - Datos de prueba
+
         </p>
 
         <div class="formacion-equipo">
+
             <strong>${local.nombre}</strong>
+
             <span class="formacion-tactica">
+
                 ${local.formacion}
+
             </span>
+
         </div>
 
         <div class="alineacion-cancha">
@@ -395,20 +620,30 @@ function mostrarAlineaciones(datos = alineacionPrueba) {
         </div>
 
         <div class="formacion-equipo">
+
             <strong>${visitante.nombre}</strong>
+
             <span class="formacion-tactica">
+
                 ${visitante.formacion}
+
             </span>
+
         </div>
 
         <div class="leyenda-alineaciones">
 
-            <span>⚽ Gol</span>
-            <span>Ⓐ Asistencia</span>
-            <span>🟨 Amarilla</span>
-            <span>🟥 Roja</span>
-            <span>✚ Lesión</span>
-            <span>🔄 Cambio</span>
+            <span>${iconosAlineacion.gol} Gol</span>
+
+            <span>${iconosAlineacion.asistencia} Asistencia</span>
+
+            <span>${iconosAlineacion.amarilla} Amarilla</span>
+
+            <span>${iconosAlineacion.roja} Roja</span>
+
+            <span>${iconosAlineacion.lesion} Lesión</span>
+
+            <span>${iconosAlineacion.cambio} Cambio</span>
 
         </div>
 
@@ -419,13 +654,19 @@ function mostrarAlineaciones(datos = alineacionPrueba) {
             <div class="columnas-equipos">
 
                 <div>
+
                     <strong>${local.nombre}</strong>
+
                     <p>${local.entrenador}</p>
+
                 </div>
 
                 <div>
+
                     <strong>${visitante.nombre}</strong>
+
                     <p>${visitante.entrenador}</p>
+
                 </div>
 
             </div>
@@ -439,6 +680,7 @@ function mostrarAlineaciones(datos = alineacionPrueba) {
             <div class="columnas-equipos">
 
                 ${crearSuplentes(local)}
+
                 ${crearSuplentes(visitante)}
 
             </div>
@@ -452,6 +694,7 @@ function mostrarAlineaciones(datos = alineacionPrueba) {
             <div class="columnas-equipos">
 
                 ${crearBajas(local)}
+
                 ${crearBajas(visitante)}
 
             </div>
