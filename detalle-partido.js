@@ -1,6 +1,7 @@
 // FÚTBOL AZUL - DETALLES DEL PARTIDO
 
-// Información de demostración
+// INFORMACIÓN DE DEMOSTRACIÓN
+
 const partidos = {
     1: {
         local: "Municipal",
@@ -10,6 +11,7 @@ const partidos = {
         color: "#39FF70",
         estadio: "Estadio El Trébol",
         descanso: "1 - 1",
+        alineaciones: true,
         eventos: [
             {
                 minuto: 62,
@@ -61,6 +63,7 @@ const partidos = {
         color: "#FF5050",
         estadio: "Estadio Santa Lucía",
         descanso: "0 - 0",
+        alineaciones: false,
         eventos: [
             {
                 minuto: 75,
@@ -79,6 +82,7 @@ const partidos = {
         estado: "19:00 HORAS",
         color: "#FFFFFF",
         estadio: "Estadio José Ángel Rossi",
+        alineaciones: false,
         eventos: []
     },
 
@@ -89,6 +93,7 @@ const partidos = {
         estado: "● EN VIVO · 34'",
         color: "#39FF70",
         estadio: "Estadio Cementos Progreso",
+        alineaciones: false,
         eventos: [
             {
                 minuto: 20,
@@ -100,6 +105,7 @@ const partidos = {
     }
 };
 
+
 // IDENTIFICAR EL PARTIDO
 
 const parametros = new URLSearchParams(
@@ -107,55 +113,87 @@ const parametros = new URLSearchParams(
 );
 
 const id = parametros.get("id") || "1";
-const partido = partidos[id];
 
-// MOSTRAR INFORMACIÓN
+const partido = Object.hasOwn(partidos, id)
+    ? partidos[id]
+    : null;
+
+
+// MOSTRAR INFORMACIÓN DEL PARTIDO
 
 if (partido) {
 
-    const equipos = document.querySelectorAll(".equipo");
+    const equipos =
+        document.querySelectorAll(".equipo");
 
     equipos[0].textContent = partido.local;
+
     equipos[1].textContent = partido.visitante;
 
     document.querySelector(".goles").textContent =
         partido.marcador;
 
-    const estado = document.querySelector(".estado");
+    const estado =
+        document.querySelector(".estado");
 
     estado.textContent = partido.estado;
+
     estado.style.color = partido.color;
 
     document.querySelector(".estadio").textContent =
         "🏟️ " + partido.estadio;
 
-    const resumen = document.getElementById("resumen");
+
+    // RESUMEN DEL PARTIDO
+
+    const resumen =
+        document.getElementById("resumen");
 
     resumen.innerHTML = "";
 
+
+    // MOSTRAR CADA ACONTECIMIENTO
+
     function mostrarEvento(evento) {
 
-        const fila = document.createElement("div");
+        const fila =
+            document.createElement("div");
 
-        fila.className = "evento " + evento.lado;
+        fila.className =
+            "evento " + evento.lado;
 
-        const minuto = document.createElement("span");
-        minuto.textContent = evento.minuto + "'";
+        const minuto =
+            document.createElement("span");
 
-        const jugador = document.createElement("span");
+        minuto.textContent =
+            evento.minuto + "'";
+
+        const jugador =
+            document.createElement("span");
+
         jugador.textContent =
             evento.icono + " " + evento.jugador;
 
         fila.append(minuto, jugador);
 
         if (evento.resultado) {
-            const resultado = document.createElement("strong");
-            resultado.textContent = evento.resultado;
+
+            const resultado =
+                document.createElement("strong");
+
+            resultado.textContent =
+                evento.resultado;
+
             fila.appendChild(resultado);
+
         }
 
         resumen.appendChild(fila);
+
     }
+
+
+    // MOSTRAR LOS TIEMPOS DEL PARTIDO
 
     if (partido.eventos.length === 0) {
 
@@ -164,24 +202,162 @@ if (partido) {
 
     } else {
 
-        if (partido.descanso) {
+        if (
+            partido.descanso ||
+            partido.eventos.some(e => e.minuto > 45)
+        ) {
 
-            resumen.innerHTML += "<h2>SEGUNDO TIEMPO</h2>";
+            resumen.innerHTML +=
+                "<h2>SEGUNDO TIEMPO</h2>";
 
             partido.eventos
                 .filter(e => e.minuto > 45)
                 .forEach(mostrarEvento);
 
-            resumen.innerHTML +=
-                "<h2>DESCANSO · " +
-                partido.descanso + "</h2>";
         }
 
-        resumen.innerHTML += "<h2>PRIMER TIEMPO</h2>";
+        if (partido.descanso) {
+
+            resumen.innerHTML +=
+                "<h2>DESCANSO · " +
+                partido.descanso +
+                "</h2>";
+
+        }
+
+        resumen.innerHTML +=
+            "<h2>PRIMER TIEMPO</h2>";
 
         partido.eventos
             .filter(e => e.minuto <= 45)
             .forEach(mostrarEvento);
+
+    }
+
+
+    // ALINEACIONES INDEPENDIENTES
+
+    const contenedorAlineaciones =
+        document.getElementById(
+            "contenido-alineaciones"
+        );
+
+    if (contenedorAlineaciones) {
+
+        if (
+            id === "1" &&
+            partido.alineaciones &&
+            typeof mostrarAlineaciones === "function"
+        ) {
+
+            mostrarAlineaciones(alineacionPrueba);
+
+        } else {
+
+            contenedorAlineaciones.innerHTML = `
+
+                <div class="formacion-equipo">
+
+                    <strong>${partido.local}</strong>
+
+                    <span>--</span>
+
+                </div>
+
+                <div style="
+                    text-align:center;
+                    padding:35px 15px;
+                    border:1px solid rgba(255,255,255,0.5);
+                    border-radius:8px;
+                    margin:15px 0;
+                ">
+
+                    <div style="font-size:35px;">
+                        ⚽
+                    </div>
+
+                    <h3>
+                        ALINEACIONES NO DISPONIBLES
+                    </h3>
+
+                    <p>
+                        Sin datos disponibles
+                    </p>
+
+                </div>
+
+                <div class="formacion-equipo">
+
+                    <strong>${partido.visitante}</strong>
+
+                    <span>--</span>
+
+                </div>
+
+                <section class="bloque-alineaciones">
+
+                    <h3>DIRECTORES TÉCNICOS</h3>
+
+                    <div class="columnas-equipos">
+
+                        <div>
+                            <strong>${partido.local}</strong>
+                            <p>Sin datos disponibles</p>
+                        </div>
+
+                        <div>
+                            <strong>${partido.visitante}</strong>
+                            <p>Sin datos disponibles</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <section class="bloque-alineaciones">
+
+                    <h3>SUPLENTES</h3>
+
+                    <div class="columnas-equipos">
+
+                        <div>
+                            <strong>${partido.local}</strong>
+                            <p>Sin datos disponibles</p>
+                        </div>
+
+                        <div>
+                            <strong>${partido.visitante}</strong>
+                            <p>Sin datos disponibles</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <section class="bloque-alineaciones">
+
+                    <h3>LESIONADOS Y SUSPENDIDOS</h3>
+
+                    <div class="columnas-equipos">
+
+                        <div>
+                            <strong>${partido.local}</strong>
+                            <p>Sin datos disponibles</p>
+                        </div>
+
+                        <div>
+                            <strong>${partido.visitante}</strong>
+                            <p>Sin datos disponibles</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            `;
+
+        }
+
     }
 
 } else {
