@@ -2,176 +2,209 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Detalles del partido | Fútbol Azul</title>
 
     <link rel="stylesheet" href="detalle-partido.css">
-<link rel="stylesheet" href="alineaciones.css">
+
+    <link rel="stylesheet" href="alineaciones.css">
+
+    <link rel="stylesheet" href="estadisticas.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
 </head>
 
 <body>
 
 <header>
+
     <div class="marca">
+
         <img src="estadio.png" alt="Fútbol Azul">
+
         <h1>FÚTBOL AZUL</h1>
+
     </div>
 
     <nav>
+
         <a href="index.html">Inicio</a>
-        <a href="partidos.html" class="activo">Partidos</a>
+
+        <a href="partidos.html" class="activo">
+            Partidos
+        </a>
+
         <a href="#">Posiciones</a>
+
         <a href="#">Goleadores</a>
+
         <a href="#">Favoritos</a>
+
         <a href="#">Historia</a>
+
     </nav>
+
 </header>
 
 <main>
 
     <a class="regresar" href="partidos.html">
+
         ‹ Volver a partidos
+
     </a>
+
+
+    <!-- MARCADOR DEL PARTIDO -->
 
     <section class="marcador">
 
-        <p class="competicion">LIGA NACIONAL DE GUATEMALA</p>
-        <p class="demostracion">Demostración - Datos de prueba</p>
+        <p class="competicion">
+            LIGA NACIONAL DE GUATEMALA
+        </p>
 
-        <div class="estado">● EN VIVO · 67'</div>
+        <p class="demostracion">
+            Demostración - Datos de prueba
+        </p>
+
+        <div class="estado">—</div>
 
         <div class="resultado">
-            <div class="equipo">Municipal</div>
-            <div class="goles">2 - 1</div>
-            <div class="equipo">Antigua GFC</div>
+
+            <div class="equipo">—</div>
+
+            <div class="goles">—</div>
+
+            <div class="equipo">—</div>
+
         </div>
 
-        <p class="estadio">🏟️ Estadio El Trébol</p>
+        <p class="estadio">—</p>
 
     </section>
+
+
+    <!-- PESTAÑAS DEL PARTIDO -->
 
     <div class="pestanas">
-        <button class="seleccionado" onclick="mostrar('resumen', this)">
+
+        <button class="seleccionado"
+                onclick="mostrar('resumen', this)">
+
             Resumen
+
         </button>
 
-        <button onclick="mostrar('alineaciones', this)">
+        <button
+            onclick="mostrar('alineaciones', this)">
+
             Alineaciones
+
         </button>
 
-        <button onclick="mostrar('estadisticas', this)">
+        <button
+            onclick="mostrar('estadisticas', this)">
+
             Estadísticas
+
         </button>
+
     </div>
 
-    <section id="resumen" class="contenido visible">
 
-        <h2>SEGUNDO TIEMPO</h2>
+    <!-- RESUMEN DEL PARTIDO -->
 
-        <div class="evento local">
-            <span>62'</span>
-            <span>⚽ Gol de Municipal</span>
-            <strong>2 - 1</strong>
-        </div>
+    <section id="resumen"
+             class="contenido visible">
 
-        <div class="evento visitante">
-            <span>53'</span>
-            <span>🟨 Antigua GFC</span>
-        </div>
-
-        <h2>DESCANSO · 1 - 1</h2>
-
-        <h2>PRIMER TIEMPO</h2>
-
-        <div class="evento visitante">
-            <span>38'</span>
-            <span>⚽ Gol de Antigua GFC</span>
-            <strong>1 - 1</strong>
-        </div>
-
-        <div class="evento local">
-            <span>25'</span>
-            <span>🟨 Municipal</span>
-        </div>
-
-        <div class="evento local">
-            <span>12'</span>
-            <span>⚽ Gol de Municipal</span>
-            <strong>1 - 0</strong>
-        </div>
+        <p class="sin-datos">
+            Sin datos disponibles
+        </p>
 
     </section>
 
-    <section id="alineaciones" class="contenido">
 
-    <h2>ALINEACIONES TITULARES</h2>
+    <!-- ALINEACIONES TITULARES -->
 
-    <div id="contenido-alineaciones"></div>
+    <section id="alineaciones"
+             class="contenido">
 
-</section>
+        <h2>ALINEACIONES TITULARES</h2>
 
-    <section id="estadisticas" class="contenido">
+        <div id="contenido-alineaciones"></div>
+
+    </section>
+
+
+    <!-- ESTADÍSTICAS DEL PARTIDO -->
+
+    <section id="estadisticas"
+             class="contenido">
 
         <h2>ESTADÍSTICAS DEL PARTIDO</h2>
 
-        <div class="estadistica">
-            <span>—</span>
-            <span>Posesión</span>
-            <span>—</span>
-        </div>
+        <div id="contenido-estadisticas">
 
-        <div class="estadistica">
-            <span>—</span>
-            <span>Remates</span>
-            <span>—</span>
-        </div>
+            <p class="sin-datos">
+                Sin datos disponibles
+            </p>
 
-        <div class="estadistica">
-            <span>—</span>
-            <span>Remates a portería</span>
-            <span>—</span>
         </div>
-
-        <div class="estadistica">
-            <span>—</span>
-            <span>Tiros de esquina</span>
-            <span>—</span>
-        </div>
-
-        <div class="estadistica">
-            <span>—</span>
-            <span>Faltas</span>
-            <span>—</span>
-        </div>
-
-        <p class="sin-datos">Sin datos disponibles</p>
 
     </section>
 
 </main>
 
+
+<!-- PIE DE PÁGINA -->
+
 <footer>
+
     <p>© 2026 Fútbol Azul | Guatemala</p>
+
 </footer>
 
+
+<!-- FUNCIONAMIENTO DE LAS PESTAÑAS -->
+
 <script>
+
     function mostrar(id, boton) {
-        document.querySelectorAll('.contenido').forEach(function(seccion) {
-            seccion.classList.remove('visible');
-        });
 
-        document.querySelectorAll('.pestanas button').forEach(function(elemento) {
-            elemento.classList.remove('seleccionado');
-        });
+        document.querySelectorAll('.contenido')
+            .forEach(function(seccion) {
 
-        document.getElementById(id).classList.add('visible');
+                seccion.classList.remove('visible');
+
+            });
+
+        document.querySelectorAll('.pestanas button')
+            .forEach(function(elemento) {
+
+                elemento.classList.remove('seleccionado');
+
+            });
+
+        document.getElementById(id)
+            .classList.add('visible');
+
         boton.classList.add('seleccionado');
+
     }
+
 </script>
 
+
+<!-- ARCHIVOS JAVASCRIPT -->
+
 <script src="alineaciones.js"></script>
+
+<script src="estadisticas.js"></script>
+
 <script src="detalle-partido.js"></script>
 
 </body>
