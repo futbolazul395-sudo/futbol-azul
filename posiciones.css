@@ -1,1 +1,520 @@
+/* FÚTBOL AZUL - TABLA DE POSICIONES */
 
+/* COLORES OFICIALES */
+
+:root {
+    --azul: #092D70;
+    --blanco: #FFFFFF;
+    --verde: #39FF14;
+    --amarillo: #E5FF00;
+    --rojo: #A92335;
+}
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--azul);
+    color: var(--blanco);
+    font-family: 'Roboto', sans-serif;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ENCABEZADO */
+
+header {
+    background: var(--azul);
+    border-bottom: 1px solid var(--blanco);
+}
+
+.marca {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 10px;
+}
+
+.marca img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.marca h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 45px;
+    font-weight: 800;
+    margin: 0;
+}
+
+/* MENÚ PRINCIPAL */
+
+nav {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    max-width: 1100px;
+    margin: auto;
+}
+
+nav a {
+    color: var(--blanco);
+    text-decoration: none;
+    text-align: center;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 15px 5px;
+    border-top: 1px solid rgba(255,255,255,0.4);
+}
+
+nav a:hover,
+nav a.activo {
+    background: var(--blanco);
+    color: var(--azul);
+}
+
+/* CONTENIDO PRINCIPAL */
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px 20px;
+}
+
+.encabezado-posiciones {
+    text-align: center;
+    padding: 10px 0 20px;
+}
+
+.encabezado-posiciones h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    margin: 0 0 10px;
+}
+
+.encabezado-posiciones p {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* SELECTOR DE TORNEOS */
+
+.selector-torneos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 15px 0 25px;
+}
+
+.selector-torneos button {
+    background: var(--azul);
+    color: var(--blanco);
+    border: 1px solid var(--blanco);
+    border-radius: 5px;
+    padding: 14px 5px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.selector-torneos button:hover,
+.selector-torneos button.torneo-activo {
+    background: var(--blanco);
+    color: var(--azul);
+}
+
+/* INFORMACIÓN DEL TORNEO */
+
+.informacion-torneo {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.informacion-torneo h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    margin: 0 0 8px;
+}
+
+.informacion-torneo p {
+    font-size: 14px;
+    margin: 6px 0;
+}
+
+.aviso-demostracion {
+    color: #D6E2F5;
+    font-size: 12px !important;
+}
+
+/* CONTENEDOR DE LA TABLA */
+
+.contenedor-posiciones {
+    width: 100%;
+    margin: 15px 0 25px;
+}
+
+.tabla-desplazable {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--blanco) var(--azul);
+}
+
+/* TABLA DE POSICIONES */
+
+.tabla-posiciones {
+    width: 100%;
+    min-width: 790px;
+    border-collapse: separate;
+    border-spacing: 0 5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.tabla-posiciones th {
+    color: var(--blanco);
+    font-size: 13px;
+    padding: 12px 7px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.tabla-posiciones td {
+    padding: 17px 8px;
+    font-size: 14px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.tabla-posiciones th:nth-child(2),
+.tabla-posiciones td:nth-child(2) {
+    text-align: left;
+    font-weight: 700;
+    min-width: 155px;
+}
+
+/* BORDES REDONDEADOS */
+
+.tabla-posiciones tbody td:first-child {
+    border-radius: 5px 0 0 5px;
+    font-weight: 700;
+}
+
+.tabla-posiciones tbody td:last-child {
+    border-radius: 0 5px 5px 0;
+}
+
+/* PUNTOS DESTACADOS */
+
+.tabla-posiciones td:nth-child(10) {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+/* PRIMEROS DOS - SEMIFINALES */
+
+.semifinales {
+    background: var(--verde);
+    color: var(--azul);
+}
+
+/* TERCERO AL SEXTO - CUARTOS */
+
+.cuartos {
+    background: var(--amarillo);
+    color: var(--azul);
+}
+
+/* POSICIONES NEUTRALES */
+
+.neutral {
+    background: var(--blanco);
+    color: var(--azul);
+}
+
+/* ZONA DE DESCENSO */
+
+.descenso {
+    background: var(--rojo);
+    color: var(--blanco);
+}
+
+/* ÚLTIMOS CINCO RESULTADOS */
+
+.forma-equipo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.forma {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 23px;
+    height: 23px;
+    border-radius: 4px;
+    border: 1px solid rgba(9,45,112,0.4);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.forma.ganado {
+    background: var(--verde);
+    color: var(--azul);
+}
+
+.forma.empatado {
+    background: var(--amarillo);
+    color: var(--azul);
+}
+
+.forma.perdido {
+    background: var(--rojo);
+    color: var(--blanco);
+}
+
+/* LEYENDAS Y ABREVIATURAS */
+
+.leyenda-posiciones,
+.leyenda-resultados,
+.abreviaturas {
+    border: 1px solid rgba(255,255,255,0.65);
+    border-radius: 7px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.leyenda-posiciones h3,
+.leyenda-resultados h3,
+.abreviaturas h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    text-align: center;
+    font-size: 24px;
+    margin: 0 0 20px;
+}
+
+.leyenda-fila {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    margin: 14px 0;
+}
+
+.color-leyenda {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+.resultados-significado {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.resultados-significado div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+}
+
+.lista-abreviaturas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px 20px;
+}
+
+.lista-abreviaturas p {
+    font-size: 13px;
+    margin: 7px 0;
+}
+
+/* SIN DATOS DISPONIBLES */
+
+.tabla-posiciones td.sin-datos {
+    color: var(--blanco);
+    text-align: center;
+    padding: 40px 15px;
+    font-size: 15px;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 6px;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    border-top: 1px solid var(--blanco);
+    text-align: center;
+    padding: 20px 10px;
+    font-size: 13px;
+}
+
+/* ADAPTACIÓN PARA TELÉFONOS */
+
+@media (max-width: 600px) {
+
+    .marca {
+        gap: 10px;
+        padding: 15px 8px;
+    }
+
+    .marca img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .marca h1 {
+        font-size: 35px;
+    }
+
+    nav {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 12px 4px;
+    }
+
+    main {
+        padding: 18px 10px;
+    }
+
+    .encabezado-posiciones h2 {
+        font-size: 31px;
+    }
+
+    .encabezado-posiciones p {
+        font-size: 12px;
+    }
+
+    .selector-torneos {
+        gap: 5px;
+    }
+
+    .selector-torneos button {
+        font-size: 13px;
+        padding: 12px 4px;
+    }
+
+    .informacion-torneo h3 {
+        font-size: 25px;
+    }
+
+    .tabla-posiciones {
+        min-width: 730px;
+        border-spacing: 0 4px;
+    }
+
+    .tabla-posiciones th {
+        font-size: 11px;
+        padding: 10px 5px;
+    }
+
+    .tabla-posiciones td {
+        font-size: 12px;
+        padding: 14px 5px;
+    }
+
+    .tabla-posiciones td:nth-child(10) {
+        font-size: 15px;
+    }
+
+    /* MANTENER POSICIÓN Y EQUIPO VISIBLES */
+
+    .tabla-posiciones th:first-child,
+    .tabla-posiciones td:first-child {
+        position: sticky;
+        left: 0;
+        width: 32px;
+        min-width: 32px;
+        max-width: 32px;
+        z-index: 2;
+    }
+
+    .tabla-posiciones th:nth-child(2),
+    .tabla-posiciones td:nth-child(2) {
+        position: sticky;
+        left: 32px;
+        min-width: 135px;
+        z-index: 2;
+        box-shadow: 2px 0 0 rgba(9,45,112,0.25);
+    }
+
+    .tabla-posiciones th:first-child,
+    .tabla-posiciones th:nth-child(2) {
+        background: var(--azul);
+        z-index: 3;
+    }
+
+    .tabla-posiciones tbody tr.semifinales td {
+        background: var(--verde);
+    }
+
+    .tabla-posiciones tbody tr.cuartos td {
+        background: var(--amarillo);
+    }
+
+    .tabla-posiciones tbody tr.neutral td {
+        background: var(--blanco);
+    }
+
+    .tabla-posiciones tbody tr.descenso td {
+        background: var(--rojo);
+    }
+
+    .tabla-posiciones td.sin-datos {
+        position: static;
+        width: auto;
+        max-width: none;
+    }
+
+    .forma {
+        width: 20px;
+        height: 20px;
+        font-size: 10px;
+    }
+
+    .leyenda-posiciones,
+    .leyenda-resultados,
+    .abreviaturas {
+        padding: 15px;
+    }
+
+    .leyenda-posiciones h3,
+    .leyenda-resultados h3,
+    .abreviaturas h3 {
+        font-size: 22px;
+    }
+
+    .leyenda-fila {
+        font-size: 12px;
+    }
+
+    .lista-abreviaturas p {
+        font-size: 11px;
+    }
+
+    .resultados-significado {
+        gap: 12px;
+    }
+}
