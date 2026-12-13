@@ -1,1 +1,280 @@
+/* ESTADÍSTICAS - FÚTBOL AZUL */
 
+#contenido-estadisticas {
+    width: 100%;
+    color: #FFFFFF;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* AVISO DE DEMOSTRACIÓN */
+
+.estadisticas-aviso {
+    text-align: center;
+    font-size: 12px;
+    color: #D6E2F5;
+    margin: 12px 0 25px;
+}
+
+/* NOMBRES DE LOS EQUIPOS */
+
+.estadisticas-equipos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    margin-bottom: 15px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.estadisticas-equipo-local,
+.estadisticas-equipo-visitante {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.estadisticas-equipo-visitante {
+    justify-content: flex-end;
+    text-align: right;
+}
+
+.color-equipo {
+    width: 13px;
+    height: 13px;
+    min-width: 13px;
+    border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+/* POSESIÓN DEL BALÓN */
+
+.posesion-bloque {
+    padding: 15px 0 25px;
+}
+
+.posesion-titulo {
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.posesion-valores {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 35px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.posesion-barra {
+    display: flex;
+    width: 100%;
+    height: 13px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.15);
+}
+
+.posesion-local,
+.posesion-visitante {
+    height: 100%;
+    transition: width 0.5s ease;
+}
+
+/* GRUPOS DE ESTADÍSTICAS */
+
+.grupo-estadisticas {
+    border-top: 1px solid rgba(255,255,255,0.65);
+    padding: 20px 0 10px;
+    margin-top: 10px;
+}
+
+.grupo-estadisticas h3 {
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 25px;
+    color: #FFFFFF;
+}
+
+/* CADA ESTADÍSTICA */
+
+.fila-estadistica {
+    margin-bottom: 23px;
+}
+
+.estadistica-valores {
+    display: grid;
+    grid-template-columns: 55px minmax(0,1fr) 55px;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+}
+
+.valor-local,
+.valor-visitante {
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.valor-local {
+    text-align: left;
+}
+
+.valor-visitante {
+    text-align: right;
+}
+
+.nombre-estadistica {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* BARRAS COMPARATIVAS */
+
+.barras-estadistica {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+}
+
+.barra-fondo {
+    height: 8px;
+    background: rgba(255,255,255,0.13);
+    border-radius: 3px;
+    overflow: hidden;
+    display: flex;
+}
+
+.barra-fondo.local {
+    justify-content: flex-end;
+}
+
+.barra-fondo.visitante {
+    justify-content: flex-start;
+}
+
+.barra-valor {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+/* TARJETAS */
+
+.icono-tarjeta {
+    display: inline-block;
+    width: 10px;
+    height: 14px;
+    border-radius: 2px;
+    vertical-align: middle;
+    margin-right: 5px;
+}
+
+.icono-tarjeta.amarilla {
+    background: #FFDA26;
+}
+
+.icono-tarjeta.roja {
+    background: #F03240;
+}
+
+/* CUANDO NO EXISTEN DATOS */
+
+.estadisticas-no-disponibles {
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 8px;
+    padding: 35px 15px;
+    margin: 20px 0;
+}
+
+.estadisticas-no-disponibles h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    margin: 15px 0;
+}
+
+.estadisticas-no-disponibles p {
+    font-size: 14px;
+    color: #D6E2F5;
+    line-height: 1.5;
+}
+
+.estadisticas-no-disponibles svg {
+    width: 45px;
+    height: 45px;
+}
+
+/* ADAPTACIÓN PARA TELÉFONOS */
+
+@media (max-width: 600px) {
+
+    #estadisticas {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .estadisticas-equipos {
+        font-size: 14px;
+        gap: 8px;
+    }
+
+    .color-equipo {
+        width: 10px;
+        height: 10px;
+        min-width: 10px;
+    }
+
+    .posesion-titulo {
+        font-size: 21px;
+    }
+
+    .posesion-valores {
+        font-size: 30px;
+    }
+
+    .posesion-barra {
+        height: 11px;
+    }
+
+    .grupo-estadisticas h3 {
+        font-size: 22px;
+    }
+
+    .estadistica-valores {
+        grid-template-columns: 42px minmax(0,1fr) 42px;
+        gap: 5px;
+    }
+
+    .nombre-estadistica {
+        font-size: 12px;
+    }
+
+    .valor-local,
+    .valor-visitante {
+        font-size: 16px;
+    }
+
+    .barra-fondo {
+        height: 7px;
+    }
+
+    .fila-estadistica {
+        margin-bottom: 20px;
+    }
+
+    .estadisticas-no-disponibles h3 {
+        font-size: 22px;
+    }
+}
