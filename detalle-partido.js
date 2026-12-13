@@ -360,6 +360,14 @@ if (partido) {
 
     }
 
+// MOSTRAR ESTADÍSTICAS DEL PARTIDO
+
+    if (typeof mostrarEstadisticas === "function") {
+
+        mostrarEstadisticas(id, partido);
+
+    }
+
 } else {
 
     document.querySelector("main").textContent =
