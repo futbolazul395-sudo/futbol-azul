@@ -1,1 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
 
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Tabla de posiciones | Fútbol Azul</title>
+
+    <link rel="stylesheet" href="posiciones.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+
+<header>
+
+    <div class="marca">
+
+        <img src="estadio.png" alt="Fútbol Azul">
+
+        <h1>FÚTBOL AZUL</h1>
+
+    </div>
+
+    <nav>
+
+        <a href="index.html">Inicio</a>
+
+        <a href="partidos.html">Partidos</a>
+
+        <a href="posiciones.html" class="activo">
+            Posiciones
+        </a>
+
+        <a href="#">Goleadores</a>
+
+        <a href="#">Favoritos</a>
+
+        <a href="#">Historia</a>
+
+    </nav>
+
+</header>
+
+
+<main>
+
+    <!-- TÍTULO PRINCIPAL -->
+
+    <section class="encabezado-posiciones">
+
+        <h2>TABLA DE POSICIONES</h2>
+
+        <p>LIGA NACIONAL DE GUATEMALA</p>
+
+    </section>
+
+
+    <!-- SELECTOR DE TORNEOS -->
+
+    <div class="selector-torneos">
+
+        <button class="torneo-activo"
+                data-torneo="apertura">
+
+            Apertura
+
+        </button>
+
+        <button data-torneo="clausura">
+
+            Clausura
+
+        </button>
+
+        <button data-torneo="acumulada">
+
+            Acumulada
+
+        </button>
+
+    </div>
+
+
+    <!-- INFORMACIÓN DEL TORNEO -->
+
+    <section class="informacion-torneo">
+
+        <h3 id="titulo-torneo">
+
+            TORNEO APERTURA
+
+        </h3>
+
+        <p id="temporada">
+
+            Temporada 2026 - 2027
+
+        </p>
+
+        <p class="aviso-demostracion">
+
+            Demostración - Datos de prueba
+
+        </p>
+
+    </section>
+
+
+    <!-- TABLA DE POSICIONES -->
+
+    <section class="contenedor-posiciones">
+
+        <div class="tabla-desplazable">
+
+            <table class="tabla-posiciones">
+
+                <thead>
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th class="columna-equipo">
+                            EQUIPO
+                        </th>
+
+                        <th title="Partidos jugados">
+                            PJ
+                        </th>
+
+                        <th title="Partidos ganados">
+                            G
+                        </th>
+
+                        <th title="Partidos empatados">
+                            E
+                        </th>
+
+                        <th title="Partidos perdidos">
+                            P
+                        </th>
+
+                        <th title="Goles a favor">
+                            GF
+                        </th>
+
+                        <th title="Goles en contra">
+                            GC
+                        </th>
+
+                        <th title="Diferencia de goles">
+                            DG
+                        </th>
+
+                        <th title="Puntos">
+                            PTS
+                        </th>
+
+                        <th title="Últimos cinco partidos">
+                            ÚLT. 5
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="cuerpo-posiciones">
+
+                    <tr>
+
+                        <td colspan="11"
+                            class="sin-datos">
+
+                            Sin datos disponibles
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- SIGNIFICADO DE LOS COLORES -->
+
+    <section class="leyenda-posiciones"
+             id="leyenda-posiciones">
+
+        <h3>ZONAS DE CLASIFICACIÓN</h3>
+
+        <div class="leyenda-fila">
+
+            <span class="color-leyenda semifinales">
+            </span>
+
+            <span>
+                Clasificación directa a semifinales
+            </span>
+
+        </div>
+
+        <div class="leyenda-fila">
+
+            <span class="color-leyenda cuartos">
+            </span>
+
+            <span>
+                Clasificación a cuartos de final
+            </span>
+
+        </div>
+
+        <div class="leyenda-fila">
+
+            <span class="color-leyenda neutral">
+            </span>
+
+            <span>
+                Fuera de la fase final
+            </span>
+
+        </div>
+
+        <div class="leyenda-fila"
+             id="leyenda-descenso"
+             hidden>
+
+            <span class="color-leyenda descenso">
+            </span>
+
+            <span>
+                Zona de descenso
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- ÚLTIMOS CINCO RESULTADOS -->
+
+    <section class="leyenda-resultados">
+
+        <h3>ÚLTIMOS CINCO PARTIDOS</h3>
+
+        <div class="resultados-significado">
+
+            <div>
+
+                <span class="forma ganado">G</span>
+
+                Ganado
+
+            </div>
+
+            <div>
+
+                <span class="forma empatado">E</span>
+
+                Empatado
+
+            </div>
+
+            <div>
+
+                <span class="forma perdido">P</span>
+
+                Perdido
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SIGNIFICADO DE LAS ABREVIATURAS -->
+
+    <section class="abreviaturas">
+
+        <h3>ABREVIATURAS</h3>
+
+        <div class="lista-abreviaturas">
+
+            <p><strong>PJ:</strong> Partidos jugados</p>
+
+            <p><strong>G:</strong> Ganados</p>
+
+            <p><strong>E:</strong> Empatados</p>
+
+            <p><strong>P:</strong> Perdidos</p>
+
+            <p><strong>GF:</strong> Goles a favor</p>
+
+            <p><strong>GC:</strong> Goles en contra</p>
+
+            <p><strong>DG:</strong> Diferencia de goles</p>
+
+            <p><strong>PTS:</strong> Puntos</p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- PIE DE PÁGINA -->
+
+<footer>
+
+    <p>© 2026 Fútbol Azul | Guatemala</p>
+
+</footer>
+
+
+<!-- FUNCIONAMIENTO DE LA TABLA -->
+
+<script src="posiciones.js"></script>
+
+</body>
+
+</html>
