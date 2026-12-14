@@ -1,1 +1,598 @@
+/* ========================================
+   FÚTBOL AZUL - HISTORIA
+   GRANDEZA ETERNA
+======================================== */
 
+:root {
+    --azul-oficial: #092D70;
+    --azul-medianoche: #050F25;
+    --dorado: #D4AF37;
+    --champan: #E9CA79;
+    --marfil: #F5E6C8;
+    --blanco: #FFFFFF;
+}
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--azul-oficial);
+    color: var(--blanco);
+    font-family: 'Roboto', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ENCABEZADO PRINCIPAL */
+
+header {
+    border-bottom: 1px solid #FFFFFF;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px 10px;
+}
+
+.marca img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.marca h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 45px;
+    font-weight: 800;
+}
+
+/* MENÚ PRINCIPAL */
+
+nav {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    max-width: 1100px;
+    margin: auto;
+}
+
+nav a {
+    color: #FFFFFF;
+    text-decoration: none;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 15px 5px;
+    border-top: 1px solid rgba(255,255,255,0.4);
+    transition: background 0.2s, color 0.2s;
+}
+
+nav a:hover,
+nav a.activo {
+    background: #FFFFFF;
+    color: var(--azul-oficial);
+}
+
+/* CONTENIDO PRINCIPAL */
+
+main {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 25px 20px 45px;
+    flex: 1;
+}
+
+.titulo-pagina {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* GRANDEZA ETERNA */
+
+.grandeza-eterna {
+    background: var(--azul-medianoche);
+    border: 1px solid var(--dorado);
+    border-radius: 16px;
+    padding: 45px 35px;
+    text-align: center;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.22);
+}
+
+/* ESTRELLAS ANIMADAS */
+
+.animacion-campeones {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto 15px;
+}
+
+.estrellas-campeones {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.estrella {
+    animation: brillo-campeones 3s ease-in-out infinite;
+}
+
+.estrella-central {
+    animation-delay: 0s;
+}
+
+.estrella-secundaria {
+    animation-delay: 0.5s;
+}
+
+.estrella-exterior {
+    animation-delay: 1s;
+}
+
+@keyframes brillo-campeones {
+
+    0%, 100% {
+        opacity: 0.55;
+        filter: drop-shadow(0 0 0 transparent);
+    }
+
+    50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 10px #E9CA79);
+    }
+
+}
+
+/* TÍTULO ELEGANTE */
+
+.titulo-grandeza {
+    font-family: 'Cinzel', Georgia, serif;
+    line-height: 1.15;
+}
+
+.grandeza {
+    display: block;
+    color: var(--marfil);
+    font-size: clamp(25px, 5vw, 48px);
+    font-weight: 500;
+    letter-spacing: 7px;
+}
+
+.eterna {
+    display: block;
+    color: var(--dorado);
+    font-size: clamp(48px, 9vw, 96px);
+    font-weight: 700;
+    letter-spacing: 6px;
+    margin-top: 5px;
+}
+
+/* SEPARADOR DORADO */
+
+.separador-dorado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    max-width: 500px;
+    margin: 30px auto;
+}
+
+.separador-dorado span:not(.diamante) {
+    height: 1px;
+    background: var(--dorado);
+    flex: 1;
+}
+
+.diamante {
+    color: var(--dorado);
+    font-size: 15px;
+}
+
+/* ESLOGAN */
+
+.eslogan-historia {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(23px, 4vw, 36px);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--marfil);
+    line-height: 1.6;
+    margin: 20px auto 30px;
+}
+
+/* DESCRIPCIÓN HISTÓRICA */
+
+.descripcion-historia {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 19px;
+    line-height: 1.9;
+    color: #D8C9AC;
+    max-width: 720px;
+    margin: 0 auto 35px;
+}
+
+/* HISTORIA - HONOR - TRADICIÓN */
+
+.identidad-historia {
+    border-top: 1px solid rgba(212,175,55,0.35);
+    max-width: 600px;
+    margin: auto;
+    padding-top: 25px;
+}
+
+.valores-historia {
+    font-family: 'Cinzel', Georgia, serif;
+    color: var(--champan);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    line-height: 1.8;
+}
+
+.liga-historia {
+    color: #B8B8B8;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+/* PALMARÉS HISTÓRICO */
+
+.palmares-historico {
+    margin-top: 45px;
+}
+
+.titulo-palmares {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--marfil);
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.subtitulo-palmares {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 16px;
+    text-align: center;
+    color: #E0E7F5;
+    margin: 12px 0 25px;
+}
+
+.lista-campeones {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* TARJETAS DE CAMPEONES */
+
+.tarjeta-campeon {
+    background: var(--azul-medianoche);
+    border: 1px solid rgba(212,175,55,0.45);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+}
+
+.tarjeta-campeon:hover,
+.tarjeta-campeon[open] {
+    border-color: var(--dorado);
+}
+
+.cabecera-campeon {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.cabecera-campeon::-webkit-details-marker {
+    display: none;
+}
+
+.cabecera-campeon:focus-visible {
+    outline: 2px solid var(--champan);
+    outline-offset: -4px;
+}
+
+.icono-campeon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    color: var(--dorado);
+}
+
+.informacion-campeon {
+    flex: 1;
+    min-width: 0;
+}
+
+.nombre-campeon {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--marfil);
+    overflow-wrap: anywhere;
+}
+
+.etiqueta-campeon {
+    display: block;
+    color: #B8B8B8;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.total-titulos {
+    color: var(--dorado);
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.flecha-campeon {
+    color: var(--dorado);
+    font-size: 20px;
+    transition: transform 0.3s;
+}
+
+.tarjeta-campeon[open] .flecha-campeon {
+    transform: rotate(180deg);
+}
+
+/* HISTORIAL DESPLEGABLE */
+
+.historial-titulos {
+    padding: 25px;
+    border-top: 1px solid rgba(212,175,55,0.35);
+}
+
+.tarjeta-campeon[open] .historial-titulos {
+    animation: aparecer-historial 0.35s ease-out;
+}
+
+@keyframes aparecer-historial {
+
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.titulo-historial {
+    font-family: 'Cinzel', Georgia, serif;
+    color: var(--champan);
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.tabla-titulos {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.tabla-titulos th {
+    color: var(--champan);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--dorado);
+}
+
+.tabla-titulos td {
+    color: var(--marfil);
+    padding: 15px 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.tabla-titulos td:first-child {
+    color: var(--dorado);
+}
+
+.tabla-titulos th:last-child,
+.tabla-titulos td:last-child {
+    text-align: right;
+}
+
+.mensaje-historia {
+    background: var(--azul-medianoche);
+    border: 1px solid rgba(212,175,55,0.35);
+    border-radius: 12px;
+    padding: 25px 15px;
+    color: var(--marfil);
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    border-top: 1px solid rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 20px 10px;
+    font-size: 13px;
+    color: #FFFFFF;
+}
+
+/* ADAPTACIÓN PARA TELÉFONOS */
+
+@media (max-width: 600px) {
+
+    .marca {
+        gap: 10px;
+        padding: 15px 8px;
+    }
+
+    .marca img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .marca h1 {
+        font-size: 35px;
+    }
+
+    nav {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 12px 4px;
+    }
+
+    main {
+        padding: 18px 10px 30px;
+    }
+
+    .titulo-pagina {
+        font-size: 31px;
+        margin-bottom: 18px;
+    }
+
+    .grandeza-eterna {
+        padding: 28px 18px 35px;
+        border-radius: 12px;
+    }
+
+    .animacion-campeones {
+        max-width: 320px;
+        margin-bottom: 10px;
+    }
+
+    .grandeza {
+        font-size: 29px;
+        letter-spacing: 4px;
+    }
+
+    .eterna {
+        font-size: 55px;
+        letter-spacing: 4px;
+    }
+
+    .separador-dorado {
+        margin: 25px auto;
+    }
+
+    .eslogan-historia {
+        font-size: 25px;
+        line-height: 1.55;
+        margin-bottom: 25px;
+    }
+
+    .descripcion-historia {
+        font-size: 16px;
+        line-height: 1.9;
+        margin-bottom: 28px;
+    }
+
+    .valores-historia {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .liga-historia {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .palmares-historico {
+        margin-top: 35px;
+    }
+
+    .titulo-palmares {
+        font-size: 23px;
+        letter-spacing: 1px;
+    }
+
+    .subtitulo-palmares {
+        font-size: 13px;
+    }
+
+    .cabecera-campeon {
+        padding: 17px 12px;
+        gap: 10px;
+    }
+
+    .icono-campeon {
+        width: 27px;
+        height: 27px;
+    }
+
+    .nombre-campeon {
+        font-size: 16px;
+    }
+
+    .etiqueta-campeon {
+        font-size: 10px;
+    }
+
+    .total-titulos {
+        font-size: 25px;
+    }
+
+    .flecha-campeon {
+        font-size: 16px;
+    }
+
+    .historial-titulos {
+        padding: 18px 12px;
+    }
+
+    .titulo-historial {
+        font-size: 16px;
+    }
+
+    .tabla-titulos {
+        font-size: 12px;
+    }
+
+    .tabla-titulos th {
+        font-size: 10px;
+    }
+
+}
+
+/* ACCESIBILIDAD DE LAS ANIMACIONES */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .estrella,
+    .tarjeta-campeon[open] .historial-titulos {
+        animation: none;
+    }
+
+    .flecha-campeon,
+    .tarjeta-campeon,
+    nav a {
+        transition: none;
+    }
+
+}
