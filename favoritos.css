@@ -732,3 +732,13 @@ footer {
         transition: none;
     }
 }
+
+/* Ocultar contenido vacío de la zona futbolística */
+
+#contenido-zona {
+    display: none;
+}
+
+#contenido-zona.activo {
+    display: block;
+}
