@@ -1,1 +1,734 @@
+/* ========================================
+   FÚTBOL AZUL - FAVORITOS
+   LA VOZ DE LA AFICIÓN
+======================================== */
 
+:root {
+    --azul-oficial: #092D70;
+    --azul-noche: #041638;
+    --azul-neon: #00BFFF;
+    --verde-neon: #39FF14;
+    --azul-acero: #17345C;
+    --blanco: #FFFFFF;
+    --dorado: #FFD700;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--azul-oficial);
+    color: var(--blanco);
+    font-family: 'Roboto', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+button {
+    font-family: 'Roboto', sans-serif;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--azul-neon);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   ENCABEZADO Y MENÚ
+======================================== */
+
+header {
+    border-bottom: 1px solid var(--blanco);
+}
+
+.marca {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 10px;
+}
+
+.marca img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.marca h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 45px;
+    font-weight: 800;
+}
+
+nav {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    max-width: 1100px;
+    margin: auto;
+}
+
+nav a {
+    color: var(--blanco);
+    text-decoration: none;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 15px 5px;
+    border-top: 1px solid rgba(255,255,255,0.4);
+    transition: background 0.2s;
+}
+
+nav a:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+nav a.activo {
+    background: var(--blanco);
+    color: var(--azul-oficial);
+}
+
+/* ========================================
+   CONTENIDO PRINCIPAL
+======================================== */
+
+main {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 25px 20px 40px;
+    flex: 1;
+}
+
+.titulo-pagina {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.pestanas-favoritos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.pestana {
+    background: transparent;
+    color: var(--blanco);
+    border: 1px solid var(--blanco);
+    border-radius: 6px;
+    padding: 14px 10px;
+    min-height: 48px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.pestana.seleccionada {
+    background: var(--blanco);
+    color: var(--azul-oficial);
+}
+
+.seccion {
+    display: none;
+}
+
+.seccion.visible {
+    display: block;
+}
+
+.seccion[hidden] {
+    display: none;
+}
+
+/* ========================================
+   PORTADA LA VOZ DE LA AFICIÓN
+======================================== */
+
+.portada-aficion {
+    background: var(--azul-noche);
+    border: 1px solid var(--azul-neon);
+    border-radius: 14px;
+    padding: 40px 20px;
+    text-align: center;
+    box-shadow: 0 0 18px rgba(0,191,255,0.12);
+    overflow: hidden;
+}
+
+.ondas-sonido {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 95px;
+    margin-bottom: 20px;
+}
+
+.ondas-sonido span {
+    display: block;
+    width: 5px;
+    height: var(--altura);
+    border-radius: 10px;
+    background: var(--azul-neon);
+    box-shadow: 0 0 8px rgba(0,191,255,0.5);
+    animation: sonido 2s ease-in-out infinite alternate;
+}
+
+.ondas-sonido span:nth-child(3n) {
+    animation-delay: 0.3s;
+}
+
+.ondas-sonido span:nth-child(3n + 1) {
+    animation-delay: 0.6s;
+}
+
+@keyframes sonido {
+    from {
+        transform: scaleY(0.7);
+        opacity: 0.65;
+    }
+
+    to {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+}
+
+.titulo-aficion {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    line-height: 0.95;
+}
+
+.titulo-superior {
+    display: block;
+    font-size: clamp(36px, 6vw, 65px);
+    letter-spacing: 2px;
+    color: var(--blanco);
+}
+
+.titulo-principal {
+    display: block;
+    font-size: clamp(70px, 13vw, 135px);
+    color: var(--azul-neon);
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px rgba(0,191,255,0.35);
+    margin-top: 5px;
+}
+
+.anio-votacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    max-width: 400px;
+    margin: 25px auto;
+    color: var(--azul-neon);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.linea-neon {
+    flex: 1;
+    height: 1px;
+    background: var(--azul-neon);
+    box-shadow: 0 0 8px var(--azul-neon);
+}
+
+.lema {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.eslogan {
+    color: #C6D6EB;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   CONTADOR GENERAL DE VOTOS
+======================================== */
+
+.contador-votos {
+    background: var(--azul-noche);
+    border: 1px solid var(--azul-neon);
+    border-radius: 12px;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 20px;
+}
+
+.contador-titulo {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.numero-votos {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(60px, 12vw, 90px);
+    font-weight: 800;
+    color: var(--azul-neon);
+    text-shadow: 0 0 15px rgba(0,191,255,0.25);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+    margin: 5px 0;
+}
+
+.contador-subtitulo {
+    font-size: 12px;
+    color: #C6D6EB;
+    letter-spacing: 2px;
+}
+
+/* ========================================
+   BOTÓN VERDE DE VOTACIÓN
+======================================== */
+
+.area-votacion {
+    text-align: center;
+    padding: 30px 0;
+}
+
+.boton-votar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--verde-neon);
+    color: var(--azul-noche);
+    border: none;
+    border-radius: 50px;
+    padding: 14px 28px;
+    min-height: 48px;
+    max-width: 100%;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(57,255,20,0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.boton-votar:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(57,255,20,0.55);
+}
+
+.boton-votar:not(:disabled):active {
+    transform: scale(0.97);
+}
+
+.boton-votar:disabled {
+    cursor: not-allowed;
+}
+
+.regla-votacion {
+    font-size: 12px;
+    color: #D8E5F5;
+    margin-top: 15px;
+}
+
+.estado-votacion {
+    font-size: 12px;
+    color: #C6D6EB;
+    margin-top: 8px;
+}
+
+/* ========================================
+   RANKING DE AFICIONES
+======================================== */
+
+.ranking-aficiones {
+    border-top: 1px solid var(--azul-neon);
+    padding-top: 25px;
+}
+
+.titulo-ranking {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.subtitulo-ranking {
+    font-size: 14px;
+    color: #C6D6EB;
+    text-align: center;
+    margin: 6px 0 22px;
+}
+
+#lista-aficiones {
+    display: grid;
+    gap: 12px;
+}
+
+.fila-aficion {
+    background: var(--azul-noche);
+    border: 1px solid rgba(0,191,255,0.3);
+    border-radius: 9px;
+    padding: 16px;
+}
+
+.info-aficion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.puesto-aficion {
+    width: 28px;
+    flex-shrink: 0;
+    color: var(--azul-neon);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.datos-aficion {
+    flex: 1;
+    min-width: 0;
+}
+
+.nombre-aficion {
+    font-size: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.cantidad-votos {
+    font-size: 13px;
+    color: #D8E5F5;
+    margin-top: 5px;
+}
+
+.porcentaje-aficion {
+    color: var(--azul-neon);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.barra-aficion {
+    background: var(--azul-acero);
+    height: 8px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 13px;
+}
+
+.progreso-aficion {
+    background: var(--azul-neon);
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.8s ease;
+}
+
+.sin-datos {
+    padding: 25px 15px;
+    text-align: center;
+    font-size: 14px;
+    color: #C6D6EB;
+    line-height: 1.6;
+}
+
+/* ========================================
+   HISTORIAL DE VOTACIONES
+======================================== */
+
+.historial-votaciones {
+    border-top: 1px solid rgba(255,255,255,0.4);
+    margin-top: 30px;
+    padding-top: 25px;
+}
+
+.historial-votaciones h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* ========================================
+   MI ZONA FUTBOLÍSTICA
+======================================== */
+
+.titulo-zona {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.tarjeta-equipo-favorito {
+    background: var(--azul-noche);
+    border: 1px solid var(--azul-neon);
+    border-radius: 12px;
+    text-align: center;
+    padding: 30px 20px;
+    margin-bottom: 25px;
+}
+
+.estrella-favorito {
+    color: var(--dorado);
+    font-size: 65px;
+    line-height: 1;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px rgba(255,215,0,0.25);
+}
+
+.tarjeta-equipo-favorito p {
+    font-size: 13px;
+    color: #D8E5F5;
+    line-height: 1.6;
+}
+
+#nombre-equipo-favorito {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--blanco);
+    margin: 12px 0;
+}
+
+.opciones-zona {
+    display: grid;
+    gap: 12px;
+}
+
+.opcion-zona {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 60px;
+    background: var(--azul-noche);
+    color: var(--blanco);
+    border: 1px solid rgba(0,191,255,0.4);
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.opcion-zona:not(:disabled):hover {
+    border-color: var(--azul-neon);
+}
+
+.opcion-zona:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.opcion-zona span:first-child {
+    font-size: 22px;
+}
+
+.flecha {
+    margin-left: auto;
+    color: var(--azul-neon);
+    font-size: 28px;
+}
+
+#contenido-zona:not(:empty) {
+    background: var(--azul-noche);
+    border: 1px solid var(--azul-neon);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+/* ========================================
+   PIE DE PÁGINA
+======================================== */
+
+footer {
+    border-top: 1px solid var(--blanco);
+    padding: 20px 10px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* ========================================
+   ADAPTACIÓN PARA TELÉFONOS
+======================================== */
+
+@media (max-width: 600px) {
+
+    .marca {
+        gap: 10px;
+        padding: 15px 8px;
+    }
+
+    .marca img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .marca h1 {
+        font-size: 35px;
+    }
+
+    nav {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 12px 4px;
+    }
+
+    main {
+        padding: 18px 10px 30px;
+    }
+
+    .titulo-pagina {
+        font-size: 31px;
+    }
+
+    .pestanas-favoritos {
+        gap: 7px;
+        margin-bottom: 18px;
+    }
+
+    .pestana {
+        font-size: 12px;
+        padding: 12px 5px;
+    }
+
+    .portada-aficion {
+        padding: 28px 12px;
+        border-radius: 10px;
+    }
+
+    .ondas-sonido {
+        gap: 5px;
+        margin-bottom: 15px;
+    }
+
+    .ondas-sonido span {
+        width: 4px;
+    }
+
+    .titulo-superior {
+        font-size: clamp(29px, 9vw, 48px);
+        letter-spacing: 1px;
+    }
+
+    .titulo-principal {
+        font-size: clamp(58px, 19vw, 105px);
+        letter-spacing: 1px;
+    }
+
+    .anio-votacion {
+        font-size: 32px;
+        margin: 20px auto;
+        gap: 12px;
+    }
+
+    .lema {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+    }
+
+    .eslogan {
+        font-size: 13px;
+    }
+
+    .contador-titulo {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .contador-subtitulo {
+        font-size: 10px;
+    }
+
+    .area-votacion {
+        padding: 25px 0;
+    }
+
+    .boton-votar {
+        width: 90%;
+        max-width: 300px;
+        min-height: 50px;
+        padding: 14px 12px;
+        font-size: 16px;
+    }
+
+    .titulo-ranking {
+        font-size: 30px;
+    }
+
+    .fila-aficion {
+        padding: 12px;
+    }
+
+    .info-aficion {
+        gap: 8px;
+    }
+
+    .puesto-aficion {
+        width: 23px;
+        font-size: 15px;
+    }
+
+    .nombre-aficion {
+        font-size: 14px;
+    }
+
+    .cantidad-votos {
+        font-size: 12px;
+    }
+
+    .porcentaje-aficion {
+        font-size: 26px;
+    }
+
+    .titulo-zona {
+        font-size: 32px;
+    }
+
+    #nombre-equipo-favorito {
+        font-size: 32px;
+    }
+
+    .opcion-zona {
+        font-size: 14px;
+        padding: 13px;
+    }
+}
+
+/* Reducir animaciones si el usuario lo prefiere */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ondas-sonido span {
+        animation: none;
+    }
+
+    .boton-votar,
+    .progreso-aficion,
+    .pestana,
+    .opcion-zona {
+        transition: none;
+    }
+}
