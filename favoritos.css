@@ -742,3 +742,82 @@ footer {
 #contenido-zona.activo {
     display: block;
 }
+
+
+/* AUTENTICACIÓN CON GOOGLE */
+
+.area-autenticacion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.boton-google,
+.boton-cerrar-sesion {
+    font-family: "Roboto", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    min-height: 48px;
+    padding: 12px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.boton-google {
+    background: #FFFFFF;
+    color: #092D70;
+    border: 1px solid #FFFFFF;
+}
+
+.boton-google:hover:not(:disabled) {
+    background: #E8F0FE;
+}
+
+.boton-google:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.boton-cerrar-sesion {
+    background: transparent;
+    color: #FFFFFF;
+    border: 1px solid #FFFFFF;
+}
+
+.boton-cerrar-sesion:hover {
+    background: #FFFFFF;
+    color: #092D70;
+}
+
+.estado-sesion {
+    color: #39FF14;
+    font-size: 14px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.estado-sesion:empty,
+.area-autenticacion [hidden] {
+    display: none !important;
+}
+
+/* AUTENTICACIÓN EN CELULARES */
+
+@media (max-width: 600px) {
+
+    .area-autenticacion {
+        margin-top: 20px;
+        gap: 10px;
+    }
+
+    .boton-google,
+    .boton-cerrar-sesion {
+        width: 90%;
+        max-width: 300px;
+        font-size: 14px;
+    }
+
+}
