@@ -1,1 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Historia | Fútbol Azul</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cinzel:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Lora:wght@400;500;600&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="historia.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="marca">
+            <img src="estadio.png" alt="Fútbol Azul">
+            <h1>FÚTBOL AZUL</h1>
+        </div>
+
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="partidos.html">Partidos</a>
+            <a href="posiciones.html">Posiciones</a>
+            <a href="goleadores.html">Goleadores</a>
+            <a href="favoritos.html">Favoritos</a>
+            <a href="historia.html" class="activo" aria-current="page">Historia</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <h2 class="titulo-pagina">HISTORIA</h2>
+
+        <section class="grandeza-eterna">
+
+            <div class="animacion-campeones" aria-hidden="true">
+
+                <svg viewBox="0 0 320 175" class="estrellas-campeones">
+
+                    <defs>
+                        <path id="forma-estrella"
+                            d="M0-30 L8-10 L29-9 L13 5 L18 27 L0 15 L-18 27 L-13 5 L-29-9 L-8-10 Z">
+                        </path>
+
+                        <linearGradient id="dorado-estrella"
+                            x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFF1BD"/>
+                            <stop offset="50%" stop-color="#D4AF37"/>
+                            <stop offset="100%" stop-color="#A67C29"/>
+                        </linearGradient>
+                    </defs>
+
+                    <g transform="translate(160 67) scale(1.25)">
+                        <use href="#forma-estrella"
+                            class="estrella estrella-central"
+                            fill="url(#dorado-estrella)"/>
+                    </g>
+
+                    <g transform="translate(90 89) scale(0.8)">
+                        <use href="#forma-estrella"
+                            class="estrella estrella-secundaria"
+                            fill="#E9CA79"/>
+                    </g>
+
+                    <g transform="translate(230 89) scale(0.8)">
+                        <use href="#forma-estrella"
+                            class="estrella estrella-secundaria"
+                            fill="#E9CA79"/>
+                    </g>
+
+                    <g transform="translate(40 112) scale(0.45)">
+                        <use href="#forma-estrella"
+                            class="estrella estrella-exterior"
+                            fill="#D4AF37"/>
+                    </g>
+
+                    <g transform="translate(280 112) scale(0.45)">
+                        <use href="#forma-estrella"
+                            class="estrella estrella-exterior"
+                            fill="#D4AF37"/>
+                    </g>
+
+                    <path d="M35 139 Q160 172 285 139"
+                        stroke="#D4AF37"
+                        stroke-width="1.5"
+                        fill="none"/>
+
+                    <path d="M70 150 Q160 170 250 150"
+                        stroke="#D4AF37"
+                        opacity="0.35"
+                        fill="none"/>
+
+                </svg>
+
+            </div>
+
+            <h2 class="titulo-grandeza">
+                <span class="grandeza">GRANDEZA</span>
+                <span class="eterna">ETERNA</span>
+            </h2>
+
+            <div class="separador-dorado" aria-hidden="true">
+                <span></span>
+                <span class="diamante">◆</span>
+                <span></span>
+            </div>
+
+            <p class="eslogan-historia">
+                El tiempo avanza,<br>
+                pero los campeones<br>
+                jamás se olvidan.
+            </p>
+
+            <p class="descripcion-historia">
+                Cada título guarda una historia de esfuerzo,
+                pasión y gloria. Descubre el legado de quienes
+                hicieron grande al fútbol de Guatemala.
+            </p>
+
+            <div class="identidad-historia">
+
+                <p class="valores-historia">
+                    HISTORIA · HONOR · TRADICIÓN
+                </p>
+
+                <p class="liga-historia">
+                    LIGA NACIONAL DE GUATEMALA
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="palmares-historico">
+
+            <h2 class="titulo-palmares">
+                PALMARÉS HISTÓRICO
+            </h2>
+
+            <p class="subtitulo-palmares">
+                Descubre la historia de cada campeón
+            </p>
+
+            <div class="lista-campeones" id="lista-campeones">
+
+                <p class="mensaje-historia">
+                    Historial de campeonatos próximamente disponible.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 Fútbol Azul | Guatemala
+    </footer>
+
+    <script src="historia.js"></script>
+
+</body>
+</html>
