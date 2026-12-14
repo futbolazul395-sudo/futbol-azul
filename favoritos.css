@@ -735,8 +735,8 @@ footer {
 
 /* Ocultar contenido vacío de la zona futbolística */
 
-#contenido-zona {
-    display: none;
+#contenido-zona:not(.activo) {
+    display: none !important;
 }
 
 #contenido-zona.activo {
