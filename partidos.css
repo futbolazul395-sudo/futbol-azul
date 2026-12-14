@@ -69,7 +69,10 @@ header {
 }
 
 .menu a.activo {
-    border-bottom-color: white;
+    background: #FFFFFF;
+    color: #092D70;
+    border-bottom-color: #FFFFFF;
+    border-radius: 0;
 }
 
 /* CONTENIDO PRINCIPAL */
