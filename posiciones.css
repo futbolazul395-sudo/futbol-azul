@@ -518,3 +518,18 @@ footer {
         gap: 12px;
     }
 }
+
+/* INDICACIÓN DE DESPLAZAMIENTO EN MÓVILES */
+
+@media (max-width: 600px) {
+
+    .contenedor-posiciones::before {
+        content: "↔ Desliza para ver todas las estadísticas";
+        display: block;
+        text-align: center;
+        font-size: 11px;
+        color: #FFFFFF;
+        margin-bottom: 12px;
+    }
+
+}
