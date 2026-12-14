@@ -1,1 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
 
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Goleadores | Fútbol Azul</title>
+
+    <link rel="stylesheet" href="goleadores.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+
+<header>
+
+    <div class="marca">
+
+        <img src="estadio.png" alt="Fútbol Azul">
+
+        <h1>FÚTBOL AZUL</h1>
+
+    </div>
+
+    <nav>
+
+        <a href="index.html">Inicio</a>
+
+        <a href="partidos.html">Partidos</a>
+
+        <a href="posiciones.html">Posiciones</a>
+
+        <a href="goleadores.html" class="activo">
+            Goleadores
+        </a>
+
+        <a href="#">Favoritos</a>
+
+        <a href="#">Historia</a>
+
+    </nav>
+
+</header>
+
+
+<main>
+
+    <!-- TÍTULO PRINCIPAL -->
+
+    <section class="encabezado-goleadores">
+
+        <h2>TABLA DE GOLEADORES</h2>
+
+        <p>LIGA NACIONAL DE GUATEMALA</p>
+
+    </section>
+
+
+    <!-- SELECTOR DE TORNEOS -->
+
+    <div class="selector-torneos">
+
+        <button class="torneo-activo"
+                data-torneo="apertura"
+                aria-pressed="true">
+
+            Apertura
+
+        </button>
+
+        <button data-torneo="clausura"
+                aria-pressed="false">
+
+            Clausura
+
+        </button>
+
+        <button data-torneo="temporada"
+                aria-pressed="false">
+
+            Temporada
+
+        </button>
+
+    </div>
+
+
+    <!-- INFORMACIÓN DEL TORNEO -->
+
+    <section class="informacion-torneo">
+
+        <h3 id="titulo-torneo">
+
+            TORNEO APERTURA
+
+        </h3>
+
+        <p id="temporada">
+
+            Temporada 2026 - 2027
+
+        </p>
+
+        <p class="aviso-demostracion">
+
+            Demostración - Datos de prueba
+
+        </p>
+
+    </section>
+
+
+    <!-- TABLA DE GOLEADORES -->
+
+    <section class="contenedor-goleadores">
+
+        <div class="tabla-desplazable">
+
+            <table class="tabla-goleadores">
+
+                <thead>
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th class="columna-jugador">
+
+                            JUGADOR / EQUIPO
+
+                        </th>
+
+                        <th title="Partidos jugados">
+
+                            PJ
+
+                        </th>
+
+                        <th title="Goles anotados">
+
+                            GOLES
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="cuerpo-goleadores">
+
+                    <tr>
+
+                        <td colspan="4"
+                            class="sin-datos">
+
+                            Sin datos disponibles
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- PIE DE PÁGINA -->
+
+<footer>
+
+    <p>© 2026 Fútbol Azul | Guatemala</p>
+
+</footer>
+
+
+<!-- FUNCIONAMIENTO DE GOLEADORES -->
+
+<script src="goleadores.js"></script>
+
+</body>
+
+</html>
