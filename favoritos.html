@@ -1,1 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Favoritos | Fútbol Azul</title>
+
+    <meta name="description" content="La Voz de la Afición. Vota por tu equipo favorito del fútbol guatemalteco.">
+
+    <link rel="icon" href="estadio.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="favoritos.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="marca">
+            <img src="estadio.png" alt="Fútbol Azul">
+            <h1>FÚTBOL AZUL</h1>
+        </div>
+
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="partidos.html">Partidos</a>
+            <a href="posiciones.html">Posiciones</a>
+            <a href="goleadores.html">Goleadores</a>
+            <a href="favoritos.html" class="activo" aria-current="page">Favoritos</a>
+            <a href="#">Historia</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <h2 class="titulo-pagina">FAVORITOS</h2>
+
+        <div class="pestanas-favoritos">
+
+            <button type="button"
+                class="pestana seleccionada"
+                data-seccion="voz-aficion"
+                aria-pressed="true">
+                La Voz de la Afición
+            </button>
+
+            <button type="button"
+                class="pestana"
+                data-seccion="zona-futbolistica"
+                aria-pressed="false">
+                Mi zona futbolística
+            </button>
+
+        </div>
+
+        <!-- LA VOZ DE LA AFICIÓN -->
+
+        <section id="voz-aficion" class="seccion visible">
+
+            <div class="portada-aficion">
+
+                <div class="ondas-sonido" aria-hidden="true">
+                    <span style="--altura: 10px"></span>
+                    <span style="--altura: 16px"></span>
+                    <span style="--altura: 25px"></span>
+                    <span style="--altura: 40px"></span>
+                    <span style="--altura: 22px"></span>
+                    <span style="--altura: 55px"></span>
+                    <span style="--altura: 34px"></span>
+                    <span style="--altura: 72px"></span>
+                    <span style="--altura: 43px"></span>
+                    <span style="--altura: 63px"></span>
+                    <span style="--altura: 85px"></span>
+                    <span style="--altura: 48px"></span>
+                    <span style="--altura: 85px"></span>
+                    <span style="--altura: 63px"></span>
+                    <span style="--altura: 43px"></span>
+                    <span style="--altura: 72px"></span>
+                    <span style="--altura: 34px"></span>
+                    <span style="--altura: 55px"></span>
+                    <span style="--altura: 22px"></span>
+                    <span style="--altura: 40px"></span>
+                    <span style="--altura: 25px"></span>
+                    <span style="--altura: 16px"></span>
+                    <span style="--altura: 10px"></span>
+                </div>
+
+                <h2 class="titulo-aficion">
+                    <span class="titulo-superior">
+                        LA VOZ DE LA
+                    </span>
+
+                    <span class="titulo-principal">
+                        AFICIÓN
+                    </span>
+                </h2>
+
+                <div class="anio-votacion">
+                    <span class="linea-neon"></span>
+                    <span id="anio-votacion">2027</span>
+                    <span class="linea-neon"></span>
+                </div>
+
+                <h3 class="lema">
+                    GUATEMALA VIVE EL FÚTBOL
+                </h3>
+
+                <p class="eslogan">
+                    Tu equipo. Tu pasión. Tu voto.
+                </p>
+
+            </div>
+
+            <!-- CONTADOR GENERAL -->
+
+            <div class="contador-votos">
+
+                <p class="contador-titulo">
+                    TOTAL DE VOTOS REGISTRADOS
+                </p>
+
+                <div id="total-votos"
+                     class="numero-votos"
+                     aria-live="polite">
+                    0
+                </div>
+
+                <p class="contador-subtitulo">
+                    LA PASIÓN DE GUATEMALA
+                </p>
+
+            </div>
+
+            <!-- BOTÓN DE VOTACIÓN -->
+
+            <div class="area-votacion">
+
+                <button type="button"
+                        id="boton-votar"
+                        class="boton-votar"
+                        disabled>
+                    Vota por tu equipo favorito
+                </button>
+
+                <p class="regla-votacion">
+                    🔒 Un voto por cuenta al año
+                </p>
+
+                <p id="estado-votacion"
+                   class="estado-votacion"
+                   role="status">
+                    Votación próximamente disponible
+                </p>
+
+            </div>
+
+            <!-- RANKING DE AFICIONES -->
+
+            <div class="ranking-aficiones">
+
+                <h2 class="titulo-ranking">
+                    RANKING DE AFICIONES
+                </h2>
+
+                <p class="subtitulo-ranking">
+                    Liga Nacional de Guatemala
+                </p>
+
+                <div id="lista-aficiones">
+                    <p class="sin-datos">
+                        Votación aún no iniciada.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- HISTORIAL ANUAL -->
+
+            <div class="historial-votaciones">
+
+                <h3>HISTORIAL DE VOTACIONES</h3>
+
+                <div id="resultados-historicos">
+                    <p class="sin-datos">
+                        Todavía no hay votaciones finalizadas.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MI ZONA FUTBOLÍSTICA -->
+
+        <section id="zona-futbolistica"
+                 class="seccion"
+                 hidden>
+
+            <h2 class="titulo-zona">
+                MI ZONA FUTBOLÍSTICA
+            </h2>
+
+            <div class="tarjeta-equipo-favorito">
+
+                <div class="estrella-favorito"
+                     aria-hidden="true">
+                    ★
+                </div>
+
+                <p>MI EQUIPO FAVORITO</p>
+
+                <h3 id="nombre-equipo-favorito">
+                    Aún no has votado
+                </h3>
+
+                <p id="estado-equipo-favorito">
+                    Vota por tu equipo para personalizar
+                    tu zona futbolística.
+                </p>
+
+            </div>
+
+            <div class="opciones-zona">
+
+                <button type="button"
+                        class="opcion-zona"
+                        data-opcion="proximos-partidos"
+                        disabled>
+                    <span>📅</span>
+                    Próximos partidos
+                    <span class="flecha">›</span>
+                </button>
+
+                <button type="button"
+                        class="opcion-zona"
+                        data-opcion="resultados"
+                        disabled>
+                    <span>🏆</span>
+                    Últimos resultados
+                    <span class="flecha">›</span>
+                </button>
+
+                <button type="button"
+                        class="opcion-zona"
+                        data-opcion="posicion"
+                        disabled>
+                    <span>📋</span>
+                    Posición en la tabla
+                    <span class="flecha">›</span>
+                </button>
+
+                <button type="button"
+                        class="opcion-zona"
+                        data-opcion="goleadores"
+                        disabled>
+                    <span>⚽</span>
+                    Goleadores del equipo
+                    <span class="flecha">›</span>
+                </button>
+
+                <button type="button"
+                        class="opcion-zona"
+                        data-opcion="plantilla"
+                        disabled>
+                    <span>👥</span>
+                    Plantilla de jugadores
+                    <span class="flecha">›</span>
+                </button>
+
+                <button type="button"
+                        class="opcion-zona"
+                        data-opcion="estadisticas"
+                        disabled>
+                    <span>📊</span>
+                    Estadísticas del equipo
+                    <span class="flecha">›</span>
+                </button>
+
+                <button type="button"
+                        class="opcion-zona"
+                        data-opcion="noticias"
+                        disabled>
+                    <span>📰</span>
+                    Noticias del equipo
+                    <span class="flecha">›</span>
+                </button>
+
+            </div>
+
+            <div id="contenido-zona"
+                 aria-live="polite">
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 Fútbol Azul | Guatemala
+    </footer>
+
+    <script src="favoritos.js"></script>
+
+</body>
+</html>
