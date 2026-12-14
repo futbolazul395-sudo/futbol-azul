@@ -323,3 +323,35 @@ document.addEventListener("DOMContentLoaded", () => {
     configurarZonaFutbolistica();
 
 });
+
+// INICIAR SESIÓN CON GOOGLE
+
+async function iniciarSesionGoogle() {
+
+    const { error } = await clienteSupabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+            redirectTo: "https://futbolazul395-sudo.github.io/futbol-azul/favoritos.html"
+        }
+    });
+
+    if (error) {
+        console.error("Error de autenticación:", error.message);
+        alert("No se pudo iniciar sesión con Google.");
+    }
+
+}
+
+
+// CERRAR SESIÓN
+
+async function cerrarSesionGoogle() {
+
+    const { error } = await clienteSupabase.auth.signOut();
+
+    if (error) {
+        console.error("Error al cerrar sesión:", error.message);
+        alert("No se pudo cerrar la sesión.");
+    }
+
+}
