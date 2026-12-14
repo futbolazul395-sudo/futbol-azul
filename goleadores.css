@@ -1,1 +1,413 @@
+/* FÚTBOL AZUL - TABLA DE GOLEADORES */
 
+/* COLORES OFICIALES */
+
+:root {
+    --azul: #092D70;
+    --blanco: #FFFFFF;
+    --oro: #FFD700;
+    --plata: #C0C0C0;
+    --bronce: #CD9A68;
+}
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--azul);
+    color: var(--blanco);
+    font-family: 'Roboto', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ENCABEZADO */
+
+header {
+    background: var(--azul);
+    border-bottom: 1px solid var(--blanco);
+}
+
+.marca {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 10px;
+}
+
+.marca img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.marca h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 45px;
+    font-weight: 800;
+    margin: 0;
+}
+
+/* MENÚ PRINCIPAL */
+
+nav {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    max-width: 1100px;
+    margin: auto;
+}
+
+nav a {
+    color: var(--blanco);
+    text-decoration: none;
+    text-align: center;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 15px 5px;
+    border-top: 1px solid rgba(255,255,255,0.4);
+}
+
+nav a:hover,
+nav a.activo {
+    background: var(--blanco);
+    color: var(--azul);
+}
+
+/* CONTENIDO PRINCIPAL */
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px 20px;
+    flex: 1;
+}
+
+.encabezado-goleadores {
+    text-align: center;
+    padding: 10px 0 20px;
+}
+
+.encabezado-goleadores h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    margin: 0 0 10px;
+}
+
+.encabezado-goleadores p {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* SELECTOR DE TORNEOS */
+
+.selector-torneos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 15px 0 25px;
+}
+
+.selector-torneos button {
+    background: var(--azul);
+    color: var(--blanco);
+    border: 1px solid var(--blanco);
+    border-radius: 5px;
+    padding: 14px 5px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.selector-torneos button:hover,
+.selector-torneos button.torneo-activo {
+    background: var(--blanco);
+    color: var(--azul);
+}
+
+/* INFORMACIÓN DEL TORNEO */
+
+.informacion-torneo {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.informacion-torneo h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    margin: 0 0 8px;
+}
+
+.informacion-torneo p {
+    font-size: 14px;
+    margin: 6px 0;
+}
+
+.aviso-demostracion {
+    color: #D6E2F5;
+    font-size: 12px !important;
+}
+
+/* CONTENEDOR DE GOLEADORES */
+
+.contenedor-goleadores {
+    width: 100%;
+    margin: 15px 0 30px;
+}
+
+.tabla-desplazable {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* TABLA DE GOLEADORES */
+
+.tabla-goleadores {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0 5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.tabla-goleadores th {
+    color: var(--blanco);
+    font-size: 13px;
+    padding: 12px 8px;
+    text-align: center;
+}
+
+.tabla-goleadores td {
+    padding: 16px 10px;
+    font-size: 15px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* DISTRIBUCIÓN DE COLUMNAS */
+
+.tabla-goleadores th:nth-child(1) {
+    width: 70px;
+}
+
+.tabla-goleadores th:nth-child(2) {
+    text-align: left;
+}
+
+.tabla-goleadores th:nth-child(3) {
+    width: 90px;
+}
+
+.tabla-goleadores th:nth-child(4) {
+    width: 110px;
+}
+
+/* FILAS DE LOS JUGADORES */
+
+.tabla-goleadores tbody tr {
+    background: var(--blanco);
+    color: var(--azul);
+}
+
+.tabla-goleadores tbody td:first-child {
+    border-radius: 5px 0 0 5px;
+    font-weight: 700;
+}
+
+.tabla-goleadores tbody td:last-child {
+    border-radius: 0 5px 5px 0;
+}
+
+.tabla-goleadores tbody td:nth-child(2) {
+    text-align: left;
+}
+
+/* PRIMER LUGAR - ORO */
+
+.tabla-goleadores tr.oro {
+    background: var(--oro);
+    color: var(--azul);
+}
+
+/* SEGUNDO LUGAR - PLATA */
+
+.tabla-goleadores tr.plata {
+    background: var(--plata);
+    color: var(--azul);
+}
+
+/* TERCER LUGAR - BRONCE */
+
+.tabla-goleadores tr.bronce {
+    background: var(--bronce);
+    color: var(--azul);
+}
+
+/* RESTO DE GOLEADORES */
+
+.tabla-goleadores tr.neutral {
+    background: var(--blanco);
+    color: var(--azul);
+}
+
+/* MEDALLAS */
+
+.medalla {
+    display: inline-block;
+    font-size: 27px;
+    line-height: 1;
+}
+
+/* NOMBRE DEL JUGADOR */
+
+.nombre-jugador {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+/* EQUIPO DEL JUGADOR */
+
+.equipo-jugador {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* GOLES DESTACADOS */
+
+.total-goles {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px !important;
+    font-weight: 800;
+}
+
+/* SIN DATOS DISPONIBLES */
+
+.tabla-goleadores td.sin-datos {
+    background: var(--azul);
+    color: var(--blanco);
+    text-align: center;
+    padding: 40px 15px;
+    font-size: 15px;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 6px;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    border-top: 1px solid var(--blanco);
+    text-align: center;
+    padding: 20px 10px;
+    font-size: 13px;
+}
+
+/* ADAPTACIÓN PARA TELÉFONOS */
+
+@media (max-width: 600px) {
+
+    .marca {
+        gap: 10px;
+        padding: 15px 8px;
+    }
+
+    .marca img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .marca h1 {
+        font-size: 35px;
+    }
+
+    nav {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 12px 4px;
+    }
+
+    main {
+        padding: 18px 10px;
+    }
+
+    .encabezado-goleadores h2 {
+        font-size: 31px;
+    }
+
+    .encabezado-goleadores p {
+        font-size: 12px;
+    }
+
+    .selector-torneos {
+        gap: 5px;
+    }
+
+    .selector-torneos button {
+        font-size: 13px;
+        padding: 12px 4px;
+    }
+
+    .informacion-torneo h3 {
+        font-size: 25px;
+    }
+
+    .tabla-goleadores {
+        border-spacing: 0 4px;
+    }
+
+    .tabla-goleadores th {
+        font-size: 10px;
+        padding: 10px 4px;
+    }
+
+    .tabla-goleadores td {
+        font-size: 12px;
+        padding: 14px 5px;
+    }
+
+    .tabla-goleadores th:nth-child(1) {
+        width: 36px;
+    }
+
+    .tabla-goleadores th:nth-child(3) {
+        width: 32px;
+    }
+
+    .tabla-goleadores th:nth-child(4) {
+        width: 48px;
+    }
+
+    .nombre-jugador {
+        font-size: 13px;
+        margin-bottom: 4px;
+    }
+
+    .equipo-jugador {
+        font-size: 11px;
+    }
+
+    .medalla {
+        font-size: 23px;
+    }
+
+    .total-goles {
+        font-size: 25px !important;
+    }
+
+}
