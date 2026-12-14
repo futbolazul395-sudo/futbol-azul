@@ -355,3 +355,56 @@ async function cerrarSesionGoogle() {
     }
 
 }
+
+
+// CONFIGURAR AUTENTICACIÓN
+
+function configurarAutenticacion() {
+
+    const botonGoogle =
+        document.getElementById("boton-google");
+
+    const botonCerrar =
+        document.getElementById("boton-cerrar-sesion");
+
+    const estado =
+        document.getElementById("estado-sesion");
+
+    botonGoogle.addEventListener(
+        "click", iniciarSesionGoogle
+    );
+
+    botonCerrar.addEventListener(
+        "click", cerrarSesionGoogle
+    );
+
+    clienteSupabase.auth.onAuthStateChange(
+        (evento, sesion) => {
+
+            if (sesion && sesion.user) {
+
+                botonGoogle.hidden = true;
+                botonCerrar.hidden = false;
+
+                estado.textContent =
+                    "¡Bienvenido a Fútbol Azul! Sesión iniciada.";
+
+            } else {
+
+                botonGoogle.hidden = false;
+                botonGoogle.disabled = false;
+                botonCerrar.hidden = true;
+
+                estado.textContent = "";
+
+            }
+
+        }
+    );
+
+}
+
+document.addEventListener(
+    "DOMContentLoaded",
+    configurarAutenticacion
+);
