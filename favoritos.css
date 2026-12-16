@@ -821,3 +821,196 @@ footer {
     }
 
 }
+
+/* VENTANA DE VOTACIÓN */
+
+.ventana-votacion {
+    box-sizing: border-box;
+    width: 92%;
+    max-width: 520px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    margin: auto;
+    padding: 28px 24px;
+    background: #041638;
+    color: #FFFFFF;
+    border: 1px solid #00BFFF;
+    border-radius: 18px;
+    box-shadow: 0 0 30px rgba(0, 191, 255, 0.18);
+    font-family: "Roboto", sans-serif;
+}
+
+.ventana-votacion::backdrop {
+    background: rgba(0, 0, 0, 0.80);
+    backdrop-filter: blur(4px);
+}
+
+#titulo-ventana-votacion {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: #00BFFF;
+    text-align: center;
+    margin: 0 0 8px;
+}
+
+.subtitulo-votacion {
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+/* EQUIPOS PARTICIPANTES */
+
+.lista-equipos-votacion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.equipo-votacion {
+    min-height: 48px;
+    padding: 12px 8px;
+    background: #10284C;
+    color: #FFFFFF;
+    border: 1px solid #31517A;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.equipo-votacion:hover {
+    border-color: #00BFFF;
+}
+
+.equipo-votacion.seleccionado {
+    background: #00BFFF;
+    color: #041638;
+    border-color: #00BFFF;
+    font-weight: 700;
+}
+
+.equipo-seleccionado {
+    text-align: center;
+    color: #00BFFF;
+    font-weight: 700;
+    margin: 18px 0;
+}
+
+/* ADVERTENCIA CENTRADA */
+
+.advertencia-votacion {
+    background: #10284C;
+    border-radius: 12px;
+    padding: 20px 16px;
+    margin: 20px 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.candado-votacion {
+    display: block;
+    font-size: 28px;
+}
+
+.advertencia-votacion strong {
+    font-size: 15px;
+    text-align: center;
+}
+
+.advertencia-votacion p {
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+    margin: 0;
+}
+
+/* CONFIRMACIÓN DEL USUARIO */
+
+.confirmacion-votacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    margin: 20px 0;
+    cursor: pointer;
+}
+
+#confirmar-eleccion {
+    width: 18px;
+    height: 18px;
+    accent-color: #39FF14;
+}
+
+/* BOTONES */
+
+.confirmar-voto,
+.cancelar-voto {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.confirmar-voto {
+    background: #39FF14;
+    color: #041638;
+    border: none;
+    margin-bottom: 12px;
+}
+
+.confirmar-voto:disabled {
+    background: #17345C;
+    color: #A4B6CE;
+    cursor: not-allowed;
+}
+
+.cancelar-voto {
+    background: transparent;
+    color: #FFFFFF;
+    border: 1px solid #31517A;
+}
+
+#mensaje-votacion {
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+/* ADAPTACIÓN PARA TELÉFONOS */
+
+@media (max-width: 600px) {
+
+    .ventana-votacion {
+        padding: 22px 16px;
+    }
+
+    #titulo-ventana-votacion {
+        font-size: 27px;
+    }
+
+    .equipo-votacion {
+        font-size: 13px;
+    }
+
+    .lista-equipos-votacion {
+        gap: 8px;
+    }
+
+    .advertencia-votacion {
+        padding: 16px 12px;
+    }
+
+}
