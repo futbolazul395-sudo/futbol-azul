@@ -8,14 +8,52 @@
 // CONFIGURACIÓN INICIAL
 
 const configuracionVotacion = {
+    periodoId: null,
     anio: 2027,
-    habilitada: false
+    habilitada: false,
+    fechaInicio: null,
+    fechaFin: null
 };
 
 // EQUIPOS PARTICIPANTES
 // EQUIPOS PARTICIPANTES DESDE SUPABASE
 
 let equiposAficion = [];
+
+// CARGAR PERÍODO DE VOTACIÓN DESDE SUPABASE
+
+async function cargarPeriodoVotacion() {
+
+    try {
+
+        const { data, error } = await clienteSupabase
+            .from("periodos_votacion")
+            .select("id, anio, habilitada, fecha_inicio, fecha_fin")
+            .eq("anio", configuracionVotacion.anio)
+            .single();
+
+        if (error) {
+            throw error;
+        }
+
+        configuracionVotacion.periodoId = data.id;
+        configuracionVotacion.anio = data.anio;
+        configuracionVotacion.habilitada = data.habilitada;
+        configuracionVotacion.fechaInicio = data.fecha_inicio;
+        configuracionVotacion.fechaFin = data.fecha_fin;
+
+    } catch (error) {
+
+        configuracionVotacion.habilitada = false;
+
+        console.error(
+            "Error al cargar el período de votación:",
+            error
+        );
+
+    }
+
+}
 
 // CARGAR RANKING DESDE SUPABASE
 
@@ -301,15 +339,59 @@ function configurarVotacion() {
 
     anio.textContent = configuracionVotacion.anio;
 
-    // MODO DE PRUEBA VISUAL
-    // No registra votos en Supabase.
+    // COMPROBAR DISPONIBILIDAD DE LA VOTACIÓN
 
-    boton.disabled = false;
+const ahora = Date.now();
 
-    estado.textContent =
-        "Votación próximamente disponible";
+const inicio = Date.parse(
+    configuracionVotacion.fechaInicio
+);
 
-    boton.addEventListener("click", () => {
+const fin = Date.parse(
+    configuracionVotacion.fechaFin
+);
+
+const votacionDisponible =
+    configuracionVotacion.habilitada === true &&
+    Number.isFinite(inicio) &&
+    Number.isFinite(fin) &&
+    ahora >= inicio &&
+    ahora < fin;
+
+boton.disabled = !votacionDisponible;
+
+estado.textContent = votacionDisponible
+    ? "Votación disponible"
+    : "Votación próximamente disponible";
+    boton.addEventListener("click", async () => {
+    if (!usuarioVotacion) {
+        alert("Debes iniciar sesión con Google para votar.");
+        return;
+    }
+        const { data: votoExistente, error } =
+    await clienteSupabase
+        .from("votos_aficion")
+        .select("equipo_id")
+        .eq("usuario_id", usuarioVotacion.id)
+        .eq("periodo_id", configuracionVotacion.periodoId)
+        .maybeSingle();
+
+if (error) {
+    console.error("Error al consultar el voto:", error);
+    alert("No se pudo verificar tu voto. Intenta nuevamente.");
+    return;
+}
+
+if (votoExistente) {
+    alert("Ya has registrado tu voto de este año.");
+    return;
+}
+
+
+    if (equiposAficion.length === 0) {
+        alert("Los equipos no están disponibles. Intenta nuevamente.");
+        return;
+    }
 
         if (equiposAficion.length === 0) {
             alert("Los equipos no están disponibles. Intenta nuevamente.");
@@ -328,7 +410,9 @@ function configurarVotacion() {
         botonConfirmar.disabled = true;
 
         mensaje.textContent =
-            "Modo de prueba. No se registrarán votos.";
+    "Tu voto será definitivo durante este año.";
+
+cancelar.textContent = "Cancelar";
 
         document.getElementById("anio-confirmacion")
             .textContent = configuracionVotacion.anio;
@@ -390,16 +474,67 @@ function configurarVotacion() {
 
     });
 
-    botonConfirmar.addEventListener("click", () => {
+   botonConfirmar.addEventListener("click", async () => {
 
-        if (!equipoElegido || !confirmar.checked) {
-            return;
+    if (!equipoElegido || !confirmar.checked) {
+        return;
+    }
+
+    if (!usuarioVotacion) {
+        mensaje.textContent =
+            "Debes iniciar sesión con Google.";
+        return;
+    }
+
+    botonConfirmar.disabled = true;
+    confirmar.disabled = true;
+    cancelar.disabled = true;
+
+    lista.querySelectorAll("button").forEach(opcion => {
+        opcion.disabled = true;
+    });
+
+    mensaje.textContent = "Registrando tu voto...";
+
+    try {
+
+        const { error } = await clienteSupabase.rpc(
+            "registrar_voto",
+            {
+                p_equipo_id: equipoElegido.id
+            }
+        );
+
+        if (error) {
+            throw error;
         }
 
-        mensaje.textContent =
-            "Prueba correcta. No se ha registrado ningún voto.";
+    } catch (error) {
 
-    });
+        console.error("Error al registrar voto:", error);
+
+        mensaje.textContent =
+            "No se pudo confirmar el registro. Verifica tu voto antes de intentarlo nuevamente.";
+
+        cancelar.disabled = false;
+        return;
+
+    }
+
+    boton.disabled = true;
+
+    estado.textContent =
+        "Ya has registrado tu voto de este año.";
+
+    mensaje.textContent =
+        "¡Tu voto ha sido registrado correctamente!";
+
+    cancelar.disabled = false;
+    cancelar.textContent = "Cerrar";
+
+    await cargarRankingSupabase();
+
+});
 
 }
 
@@ -431,15 +566,17 @@ function configurarZonaFutbolistica() {
 
 // INICIAR PÁGINA
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
 
     configurarPestanas();
 
-    configurarVotacion();
-
-    cargarRankingSupabase();
-
     configurarZonaFutbolistica();
+
+    await cargarPeriodoVotacion();
+
+    await cargarRankingSupabase();
+
+    configurarVotacion();
 
 });
 
@@ -478,6 +615,8 @@ async function cerrarSesionGoogle() {
 
 // CONFIGURAR AUTENTICACIÓN
 
+let usuarioVotacion = null;
+
 function configurarAutenticacion() {
 
     const botonGoogle =
@@ -498,10 +637,11 @@ function configurarAutenticacion() {
     );
 
     clienteSupabase.auth.onAuthStateChange(
-        (evento, sesion) => {
+    (evento, sesion) => {
 
-            if (sesion && sesion.user) {
+        usuarioVotacion = sesion?.user ?? null;
 
+        if (sesion && sesion.user) {
                 botonGoogle.hidden = true;
                 botonCerrar.hidden = false;
 
