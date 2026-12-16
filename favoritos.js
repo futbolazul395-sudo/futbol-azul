@@ -13,22 +13,45 @@ const configuracionVotacion = {
 };
 
 // EQUIPOS PARTICIPANTES
-// Lista provisional hasta confirmar la temporada.
+// EQUIPOS PARTICIPANTES DESDE SUPABASE
 
-const equiposAficion = [
-    { id: 1, nombre: "Achuapa", votos: 0 },
-    { id: 2, nombre: "Antigua GFC", votos: 0 },
-    { id: 3, nombre: "Aurora", votos: 0 },
-    { id: 4, nombre: "Cobán Imperial", votos: 0 },
-    { id: 5, nombre: "Comunicaciones", votos: 0 },
-    { id: 6, nombre: "Guastatoya", votos: 0 },
-    { id: 7, nombre: "Malacateco", votos: 0 },
-    { id: 8, nombre: "Marquense", votos: 0 },
-    { id: 9, nombre: "Mictlán", votos: 0 },
-    { id: 10, nombre: "Mixco", votos: 0 },
-    { id: 11, nombre: "Municipal", votos: 0 },
-    { id: 12, nombre: "Xelajú MC", votos: 0 }
-];
+// CARGAR RANKING DESDE SUPABASE
+
+async function cargarRankingSupabase() {
+
+    try {
+
+        const { data, error } = await clienteSupabase
+            .from("ranking_aficion")
+            .select("equipo_id, equipo, votos")
+            .eq("anio", configuracionVotacion.anio)
+            .order("votos", { ascending: false })
+            .order("equipo", { ascending: true });
+
+        if (error) {
+            throw error;
+        }
+
+        equiposAficion = data.map(equipo => ({
+            id: equipo.equipo_id,
+            nombre: equipo.equipo,
+            votos: Number(equipo.votos)
+        }));
+
+        mostrarRanking();
+
+    } catch (error) {
+
+        console.error("Error al cargar el ranking:", error);
+
+        document.getElementById("total-votos").textContent = "—";
+
+        document.getElementById("lista-aficiones").textContent =
+            "No se pudo cargar el ranking. Intenta nuevamente.";
+
+    }
+
+}
 
 // FORMATO DE NÚMEROS
 
@@ -318,7 +341,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     configurarVotacion();
 
-    mostrarRanking();
+    cargarRankingSupabase();
 
     configurarZonaFutbolistica();
 
