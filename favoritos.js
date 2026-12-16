@@ -285,27 +285,121 @@ function configurarPestanas() {
 
 function configurarVotacion() {
 
-    const anio = document.getElementById(
-        "anio-votacion"
-    );
+    const anio = document.getElementById("anio-votacion");
+    const boton = document.getElementById("boton-votar");
+    const estado = document.getElementById("estado-votacion");
 
-    const boton = document.getElementById(
-        "boton-votar"
-    );
+    const ventana = document.getElementById("ventana-votacion");
+    const lista = document.getElementById("lista-equipos-votacion");
+    const seleccionado = document.getElementById("equipo-seleccionado");
+    const confirmar = document.getElementById("confirmar-eleccion");
+    const botonConfirmar = document.getElementById("confirmar-voto");
+    const cancelar = document.getElementById("cancelar-voto");
+    const mensaje = document.getElementById("mensaje-votacion");
 
-    const estado = document.getElementById(
-        "estado-votacion"
-    );
+    let equipoElegido = null;
 
     anio.textContent = configuracionVotacion.anio;
 
-    // La votación permanece bloqueada hasta
-    // conectar Google y Supabase.
+    // MODO DE PRUEBA VISUAL
+    // No registra votos en Supabase.
 
-    boton.disabled = true;
+    boton.disabled = false;
 
     estado.textContent =
         "Votación próximamente disponible";
+
+    boton.addEventListener("click", () => {
+
+        if (equiposAficion.length === 0) {
+            alert("Los equipos no están disponibles. Intenta nuevamente.");
+            return;
+        }
+
+        equipoElegido = null;
+
+        lista.replaceChildren();
+
+        seleccionado.textContent = "";
+
+        confirmar.checked = false;
+        confirmar.disabled = true;
+
+        botonConfirmar.disabled = true;
+
+        mensaje.textContent =
+            "Modo de prueba. No se registrarán votos.";
+
+        document.getElementById("anio-confirmacion")
+            .textContent = configuracionVotacion.anio;
+
+        const equipos = [...equiposAficion].sort(
+            (a, b) => a.nombre.localeCompare(b.nombre, "es")
+        );
+
+        equipos.forEach(equipo => {
+
+            const opcion = document.createElement("button");
+
+            opcion.type = "button";
+            opcion.className = "equipo-votacion";
+            opcion.textContent = equipo.nombre;
+            opcion.setAttribute("aria-pressed", "false");
+
+            opcion.addEventListener("click", () => {
+
+                lista.querySelectorAll(".equipo-votacion")
+                    .forEach(elemento => {
+                        elemento.classList.remove("seleccionado");
+                        elemento.setAttribute("aria-pressed", "false");
+                    });
+
+                opcion.classList.add("seleccionado");
+                opcion.setAttribute("aria-pressed", "true");
+
+                equipoElegido = equipo;
+
+                seleccionado.textContent =
+                    "Tu elección: " + equipo.nombre;
+
+                confirmar.disabled = false;
+                confirmar.checked = false;
+
+                botonConfirmar.disabled = true;
+
+            });
+
+            lista.appendChild(opcion);
+
+        });
+
+        ventana.showModal();
+
+    });
+
+    confirmar.addEventListener("change", () => {
+
+        botonConfirmar.disabled =
+            !equipoElegido || !confirmar.checked;
+
+    });
+
+    cancelar.addEventListener("click", () => {
+
+        ventana.close();
+
+    });
+
+    botonConfirmar.addEventListener("click", () => {
+
+        if (!equipoElegido || !confirmar.checked) {
+            return;
+        }
+
+        mensaje.textContent =
+            "Prueba correcta. No se ha registrado ningún voto.";
+
+    });
 
 }
 
