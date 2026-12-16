@@ -15,6 +15,8 @@ const configuracionVotacion = {
 // EQUIPOS PARTICIPANTES
 // EQUIPOS PARTICIPANTES DESDE SUPABASE
 
+let equiposAficion = [];
+
 // CARGAR RANKING DESDE SUPABASE
 
 async function cargarRankingSupabase() {
