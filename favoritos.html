@@ -324,6 +324,72 @@
         © 2026 Fútbol Azul | Guatemala
     </footer>
 
+    <!-- VENTANA DE VOTACIÓN -->
+
+<dialog id="ventana-votacion"
+        class="ventana-votacion"
+        aria-labelledby="titulo-ventana-votacion">
+
+    <h2 id="titulo-ventana-votacion">
+        ELIGE TU EQUIPO FAVORITO
+    </h2>
+
+    <p class="subtitulo-votacion">
+        Tu equipo. Tu pasión. Tu voto.
+    </p>
+
+    <div id="lista-equipos-votacion"
+         class="lista-equipos-votacion">
+    </div>
+
+    <p id="equipo-seleccionado"
+       class="equipo-seleccionado"
+       aria-live="polite">
+    </p>
+
+    <div class="advertencia-votacion">
+
+        <span class="candado-votacion">🔒</span>
+
+        <strong>Un voto por cuenta al año</strong>
+
+        <p>
+            Una vez confirmado, no podrás cambiar
+            tu equipo favorito durante
+            <span id="anio-confirmacion">2027</span>.
+        </p>
+
+    </div>
+
+    <label class="confirmacion-votacion">
+
+        <input type="checkbox"
+               id="confirmar-eleccion"
+               disabled>
+
+        Confirmo mi elección.
+
+    </label>
+
+    <button type="button"
+            id="confirmar-voto"
+            class="confirmar-voto"
+            disabled>
+        Confirmar mi voto
+    </button>
+
+    <button type="button"
+            id="cancelar-voto"
+            class="cancelar-voto">
+        Cancelar
+    </button>
+
+    <p id="mensaje-votacion"
+       role="status">
+    </p>
+
+</dialog>
+    
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script src="favoritos.js"></script>
