@@ -1027,3 +1027,57 @@ footer {
     animation: none !important;
     transform: none !important;
 }
+
+/* Estado y fechas de la votación */
+
+#estado-votacion {
+    margin-top: 18px;
+    text-align: center;
+}
+
+.estado-titulo {
+    display: block;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #00BFFF;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.estado-etiqueta {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #FFFFFF;
+    margin-bottom: 5px;
+}
+
+.estado-fecha {
+    display: block;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    color: #FFFFFF;
+}
+
+.estado-hora {
+    display: block;
+    font-size: 13px;
+    color: #D5DCE7;
+    margin-top: 5px;
+}
+
+.estado-abierta .estado-titulo {
+    color: #39FF14;
+}
+
+@media (max-width: 600px) {
+    .estado-titulo {
+        font-size: 25px;
+    }
+
+    .estado-fecha {
+        font-size: 27px;
+    }
+}
