@@ -1014,3 +1014,16 @@ footer {
     }
 
 }
+
+
+/* Estado deshabilitado del botón de votación */
+
+#boton-votar:disabled {
+    background: #52627A !important;
+    color: #D5DCE7 !important;
+    box-shadow: none !important;
+    cursor: not-allowed;
+    opacity: 1;
+    animation: none !important;
+    transform: none !important;
+}
