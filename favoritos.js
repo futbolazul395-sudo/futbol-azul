@@ -470,6 +470,8 @@ actualizarVotoUsuario = async function () {
     verificandoVoto = true;
     votoRegistrado = false;
 
+    configurarZonaFutbolistica();
+
     actualizarEstadoVotacion();
 
     if (!usuarioId || !periodoId) {
@@ -479,6 +481,14 @@ actualizarVotoUsuario = async function () {
         return;
 
     }
+
+    document.getElementById(
+        "nombre-equipo-favorito"
+    ).textContent = "Consultando tu equipo...";
+
+    document.getElementById(
+        "estado-equipo-favorito"
+    ).textContent = "Verificando tu voto.";
 
     const { data, error } = await clienteSupabase
         .from("votos_aficion")
@@ -504,12 +514,40 @@ actualizarVotoUsuario = async function () {
         estado.textContent =
             "No se pudo verificar tu voto.";
 
+        document.getElementById(
+            "nombre-equipo-favorito"
+        ).textContent = "Información no disponible";
+
+        document.getElementById(
+            "estado-equipo-favorito"
+        ).textContent = "Intentaremos consultar tu voto nuevamente.";
+
         return;
 
     }
 
     votoRegistrado = Boolean(data);
     verificandoVoto = false;
+
+    const equipoFavorito = data
+        ? equiposAficion.find(
+            equipo => String(equipo.id) === String(data.equipo_id)
+        )
+        : null;
+
+    configurarZonaFutbolistica(equipoFavorito);
+
+    if (data && !equipoFavorito) {
+
+        document.getElementById(
+            "nombre-equipo-favorito"
+        ).textContent = "Equipo favorito registrado";
+
+        document.getElementById(
+            "estado-equipo-favorito"
+        ).textContent = "Información del equipo no disponible.";
+
+    }
 
     actualizarEstadoVotacion();
 
@@ -712,14 +750,14 @@ estado.textContent =
     cancelar.textContent = "Cerrar";
 
     await cargarRankingSupabase();
-
+await actualizarVotoUsuario();
 });
 
 }
 
 // CONFIGURAR MI ZONA FUTBOLÍSTICA
 
-function configurarZonaFutbolistica() {
+function configurarZonaFutbolistica(equipo = null) {
 
     const nombre = document.getElementById(
         "nombre-equipo-favorito"
@@ -729,10 +767,28 @@ function configurarZonaFutbolistica() {
         "estado-equipo-favorito"
     );
 
-    nombre.textContent = "Aún no has votado";
+    if (!usuarioVotacion) {
 
-    estado.textContent =
-        "Vota por tu equipo para personalizar tu zona futbolística.";
+        nombre.textContent = "Inicia sesión con Google";
+
+        estado.textContent =
+            "Accede para personalizar tu zona futbolística.";
+
+    } else if (!equipo) {
+
+        nombre.textContent = "Aún no has votado";
+
+        estado.textContent =
+            "Elige tu equipo cuando se abra la votación.";
+
+    } else {
+
+        nombre.textContent = equipo.nombre.toUpperCase();
+
+        estado.textContent =
+            "✓ Equipo favorito confirmado";
+
+    }
 
     document.querySelectorAll(".opcion-zona")
         .forEach((boton) => {
