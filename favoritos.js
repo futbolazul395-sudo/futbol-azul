@@ -360,9 +360,87 @@ const votacionDisponible =
 
 boton.disabled = !votacionDisponible;
 
-estado.textContent = votacionDisponible
-    ? "Votación disponible"
-    : "Votación próximamente disponible";
+const formatoFechaVotacion = new Intl.DateTimeFormat("es-GT", {
+    timeZone: "America/Guatemala",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+});
+
+const formatoHoraVotacion = new Intl.DateTimeFormat("es-GT", {
+    timeZone: "America/Guatemala",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+});
+
+estado.classList.toggle("estado-abierta", votacionDisponible);
+
+if (!Number.isFinite(inicio) || !Number.isFinite(fin)) {
+
+    estado.textContent = "Fechas de votación no disponibles";
+
+} else if (votacionDisponible) {
+
+    estado.innerHTML = `
+        <span class="estado-titulo">
+            ¡VOTACIÓN ABIERTA!
+        </span>
+
+        <span class="estado-etiqueta">
+            DISPONIBLE HASTA
+        </span>
+
+        <span class="estado-fecha">
+            ${formatoFechaVotacion.format(fin - 1).toUpperCase()}
+        </span>
+
+        <span class="estado-hora">
+            Tu equipo. Tu pasión. Tu voto.
+        </span>
+    `;
+
+} else if (ahora < inicio) {
+
+    estado.innerHTML = `
+        <span class="estado-titulo">
+            PRÓXIMAMENTE
+        </span>
+
+        <span class="estado-etiqueta">
+            APERTURA PROGRAMADA
+        </span>
+
+        <span class="estado-fecha">
+            ${formatoFechaVotacion.format(inicio).toUpperCase()}
+        </span>
+
+        <span class="estado-hora">
+            ${formatoHoraVotacion.format(inicio)} horas · Guatemala
+        </span>
+    `;
+
+} else if (ahora >= fin) {
+
+    estado.innerHTML = `
+        <span class="estado-titulo">
+            VOTACIÓN FINALIZADA
+        </span>
+    `;
+
+} else {
+
+    estado.innerHTML = `
+        <span class="estado-titulo">
+            VOTACIÓN CERRADA
+        </span>
+
+        <span class="estado-hora">
+            Pendiente de habilitación.
+        </span>
+    `;
+
+}
     boton.addEventListener("click", async () => {
     if (!usuarioVotacion) {
         alert("Debes iniciar sesión con Google para votar.");
