@@ -341,7 +341,12 @@ function configurarVotacion() {
 
     // COMPROBAR DISPONIBILIDAD DE LA VOTACIÓN
 
-const ahora = Date.now();
+let votoRegistrado = false;
+let verificandoVoto = true;
+
+function actualizarEstadoVotacion() {
+
+    const ahora = Date.now();
 
 const inicio = Date.parse(
     configuracionVotacion.fechaInicio
@@ -358,7 +363,17 @@ const votacionDisponible =
     ahora >= inicio &&
     ahora < fin;
 
-boton.disabled = !votacionDisponible;
+boton.disabled =
+    !votacionDisponible ||
+    votoRegistrado ||
+    verificandoVoto ||
+    !usuarioVotacion;
+
+    if (votoRegistrado) {
+    estado.textContent =
+        "Ya has registrado tu voto de este año.";
+    return;
+}
 
 const formatoFechaVotacion = new Intl.DateTimeFormat("es-GT", {
     timeZone: "America/Guatemala",
@@ -441,7 +456,91 @@ if (!Number.isFinite(inicio) || !Number.isFinite(fin)) {
     `;
 
 }
-    boton.addEventListener("click", async () => {
+
+    }
+
+    let numeroConsultaVoto = 0;
+
+actualizarVotoUsuario = async function () {
+
+    const consulta = ++numeroConsultaVoto;
+    const usuarioId = usuarioVotacion?.id;
+    const periodoId = configuracionVotacion.periodoId;
+
+    verificandoVoto = true;
+    votoRegistrado = false;
+
+    actualizarEstadoVotacion();
+
+    if (!usuarioId || !periodoId) {
+
+        verificandoVoto = false;
+        actualizarEstadoVotacion();
+        return;
+
+    }
+
+    const { data, error } = await clienteSupabase
+        .from("votos_aficion")
+        .select("equipo_id")
+        .eq("usuario_id", usuarioId)
+        .eq("periodo_id", periodoId)
+        .maybeSingle();
+
+    if (
+        consulta !== numeroConsultaVoto ||
+        usuarioVotacion?.id !== usuarioId ||
+        configuracionVotacion.periodoId !== periodoId
+    ) {
+        return;
+    }
+
+    if (error) {
+
+        console.error("Error al consultar el voto:", error);
+
+        boton.disabled = true;
+
+        estado.textContent =
+            "No se pudo verificar tu voto.";
+
+        return;
+
+    }
+
+    votoRegistrado = Boolean(data);
+    verificandoVoto = false;
+
+    actualizarEstadoVotacion();
+
+};
+
+actualizarVotoUsuario();
+
+actualizarEstadoVotacion();
+
+setInterval(async () => {
+
+    const periodoAnterior = configuracionVotacion.periodoId;
+
+    await cargarPeriodoVotacion();
+
+    if (
+        verificandoVoto ||
+        periodoAnterior !== configuracionVotacion.periodoId
+    ) {
+
+        await actualizarVotoUsuario();
+
+    } else {
+
+        actualizarEstadoVotacion();
+
+    }
+
+}, 60000);
+
+boton.addEventListener("click", async () => {
     if (!usuarioVotacion) {
         alert("Debes iniciar sesión con Google para votar.");
         return;
@@ -599,10 +698,12 @@ cancelar.textContent = "Cancelar";
 
     }
 
-    boton.disabled = true;
+    votoRegistrado = true;
 
-    estado.textContent =
-        "Ya has registrado tu voto de este año.";
+boton.disabled = true;
+
+estado.textContent =
+    "Ya has registrado tu voto de este año.";
 
     mensaje.textContent =
         "¡Tu voto ha sido registrado correctamente!";
@@ -695,6 +796,8 @@ async function cerrarSesionGoogle() {
 
 let usuarioVotacion = null;
 
+let actualizarVotoUsuario = null;
+
 function configurarAutenticacion() {
 
     const botonGoogle =
@@ -719,9 +822,24 @@ function configurarAutenticacion() {
 
         usuarioVotacion = sesion?.user ?? null;
 
-        if (sesion && sesion.user) {
-                botonGoogle.hidden = true;
-                botonCerrar.hidden = false;
+setTimeout(() => {
+
+    if (typeof actualizarVotoUsuario === "function") {
+
+        actualizarVotoUsuario();
+
+    }
+
+}, 0);
+
+if (sesion && sesion.user) {
+
+        }, 0);
+
+if (sesion && sesion.user) {
+
+    botonGoogle.hidden = true;
+    botonCerrar.hidden = false;
 
                 estado.textContent =
                     "¡Bienvenido a Fútbol Azul! Sesión iniciada.";
