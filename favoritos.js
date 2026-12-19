@@ -834,10 +834,6 @@ setTimeout(() => {
 
 if (sesion && sesion.user) {
 
-        }, 0);
-
-if (sesion && sesion.user) {
-
     botonGoogle.hidden = true;
     botonCerrar.hidden = false;
 
