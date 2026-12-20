@@ -790,15 +790,152 @@ function configurarZonaFutbolistica(equipo = null) {
 
     }
 
-    document.querySelectorAll(".opcion-zona")
-        .forEach((boton) => {
+    const contenido =
+    document.getElementById("contenido-zona");
 
-            boton.disabled = true;
+contenido.replaceChildren();
 
-        });
+contenido.classList.remove("activo");
+
+contenido.dataset.equipoId =
+    usuarioVotacion && equipo ? String(equipo.id) : "";
+
+document.querySelectorAll(".opcion-zona")
+    .forEach((boton) => {
+
+        boton.disabled = !usuarioVotacion ||
+            !equipo ||
+            boton.dataset.opcion !== "proximos-partidos";
+
+        boton.onclick = null;
+
+        if (!boton.disabled) {
+
+            boton.onclick = () => {
+                mostrarProximosPartidos(equipo);
+            };
+
+        }
+
+    });
+    
+}
+
+// CONSULTAR PRÓXIMOS PARTIDOS
+
+async function consultarProximosPartidos(equipoId) {
+
+    const { data, error } = await clienteSupabase
+        .from("partidos")
+        .select(`
+            id,
+            jornada,
+            fecha_hora,
+            estadio,
+            estado,
+            local:equipos!partidos_equipo_local_id_fkey(nombre),
+            visitante:equipos!partidos_equipo_visitante_id_fkey(nombre)
+        `)
+        .or(`equipo_local_id.eq.${equipoId},equipo_visitante_id.eq.${equipoId}`)
+        .eq("estado", "programado")
+        .gte("fecha_hora", new Date().toISOString())
+        .order("fecha_hora", { ascending: true });
+
+    if (error) {
+        throw error;
+    }
+
+    return data ?? [];
 
 }
 
+// MOSTRAR PRÓXIMOS PARTIDOS
+
+async function mostrarProximosPartidos(equipo) {
+
+    const contenido =
+        document.getElementById("contenido-zona");
+
+    contenido.classList.add("activo");
+
+    contenido.textContent = "Consultando próximos partidos...";
+
+    try {
+
+        const partidos =
+            await consultarProximosPartidos(equipo.id);
+
+        if (contenido.dataset.equipoId !== String(equipo.id)) {
+            return;
+        }
+
+        contenido.replaceChildren();
+
+        const titulo = document.createElement("h3");
+
+        titulo.textContent = "PRÓXIMOS PARTIDOS";
+
+        contenido.appendChild(titulo);
+
+        if (partidos.length === 0) {
+
+            const aviso = document.createElement("p");
+
+            aviso.textContent =
+                "No hay próximos partidos programados.";
+
+            contenido.appendChild(aviso);
+
+            return;
+
+        }
+
+        partidos.forEach(partido => {
+
+            const tarjeta = document.createElement("div");
+
+            tarjeta.className = "partido-zona";
+
+            const encuentro = document.createElement("h4");
+
+            encuentro.textContent =
+                `${partido.local?.nombre ?? "Por confirmar"} vs ${partido.visitante?.nombre ?? "Por confirmar"}`;
+
+            const fecha = document.createElement("p");
+
+            fecha.textContent = new Date(
+                partido.fecha_hora
+            ).toLocaleString("es-GT", {
+                timeZone: "America/Guatemala",
+                dateStyle: "full",
+                timeStyle: "short"
+            });
+
+            const estadio = document.createElement("p");
+
+            estadio.textContent =
+                "🏟️ " + (partido.estadio || "Estadio por confirmar");
+
+            tarjeta.append(encuentro, fecha, estadio);
+
+            contenido.appendChild(tarjeta);
+
+        });
+
+    } catch (error) {
+
+        console.error("Error al consultar partidos:", error);
+
+        if (contenido.dataset.equipoId === String(equipo.id)) {
+
+            contenido.textContent =
+                "No se pudieron consultar los partidos. Intenta nuevamente.";
+
+        }
+
+    }
+
+}
 // INICIAR PÁGINA
 
 document.addEventListener("DOMContentLoaded", async () => {
