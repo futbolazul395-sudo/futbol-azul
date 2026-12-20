@@ -1081,3 +1081,62 @@ footer {
         font-size: 27px;
     }
 }
+
+/* PRÓXIMOS PARTIDOS DEL EQUIPO FAVORITO */
+
+#contenido-zona.activo {
+    display: block;
+    margin-top: 20px;
+    padding: 20px 15px;
+    text-align: center;
+}
+
+#contenido-zona h3 {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #00BFFF;
+    margin: 0 0 20px;
+}
+
+.partido-zona {
+    background: #041638;
+    border: 1px solid #00BFFF;
+    border-radius: 12px;
+    padding: 20px 12px;
+    margin-bottom: 15px;
+}
+
+.partido-zona h4 {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 12px;
+}
+
+.partido-zona p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #FFFFFF;
+    margin: 6px 0;
+}
+
+/* AJUSTES PARA TELÉFONOS */
+
+@media (max-width: 600px) {
+
+    #contenido-zona h3 {
+        font-size: 26px;
+    }
+
+    .partido-zona h4 {
+        font-size: 23px;
+    }
+
+    .partido-zona p {
+        font-size: 13px;
+    }
+
+}
