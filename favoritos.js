@@ -803,16 +803,32 @@ contenido.dataset.equipoId =
 document.querySelectorAll(".opcion-zona")
     .forEach((boton) => {
 
+        const opcion = boton.dataset.opcion;
+
+        const opcionesDisponibles = [
+    "proximos-partidos"
+];
+            "calendario-inteligente"
+        ];
+
         boton.disabled = !usuarioVotacion ||
             !equipo ||
-            boton.dataset.opcion !== "proximos-partidos";
+            !opcionesDisponibles.includes(opcion);
 
         boton.onclick = null;
 
         if (!boton.disabled) {
 
             boton.onclick = () => {
-                mostrarProximosPartidos(equipo);
+
+                if (opcion === "proximos-partidos") {
+                    mostrarProximosPartidos(equipo);
+                }
+
+                if (opcion === "calendario-inteligente") {
+                    mostrarCalendarioInteligente(equipo);
+                }
+
             };
 
         }
@@ -1052,3 +1068,200 @@ document.addEventListener(
     "DOMContentLoaded",
     configurarAutenticacion
 );
+
+// CALENDARIO INTELIGENTE - FÚTBOL AZUL
+
+function mostrarCalendarioInteligente(equipo) {
+
+    const contenido = document.getElementById("contenido-zona");
+
+    if (!contenido || !equipo) return;
+
+    contenido.classList.add("activo");
+
+    contenido.innerHTML = `
+        <div class="calendario-inteligente">
+
+            <div class="calendario-icono">📅</div>
+
+            <h3 class="calendario-titulo">
+                CALENDARIO INTELIGENTE
+            </h3>
+
+            <p class="calendario-eslogan">
+                Tu equipo. Tu calendario. Tu pasión.
+            </p>
+
+            <h4 id="calendario-nombre-equipo"></h4>
+
+            <p class="calendario-descripcion">
+                Lleva los partidos de tu equipo favorito
+                al calendario de tu teléfono o computadora.
+            </p>
+
+            <div class="calendario-botones">
+
+                <button type="button"
+                        class="boton-calendario"
+                        data-calendario="google">
+                    Google Calendar
+                </button>
+
+                <button type="button"
+                        class="boton-calendario"
+                        data-calendario="apple">
+                    Apple Calendar
+                </button>
+
+                <button type="button"
+                        class="boton-calendario"
+                        data-calendario="outlook">
+                    Microsoft Outlook
+                </button>
+
+                <button type="button"
+                        class="boton-calendario"
+                        data-calendario="ics">
+                    Descargar calendario (.ics)
+                </button>
+
+            </div>
+
+            <div class="calendario-recordatorios">
+
+                <h4>🔔 Recordatorios de partidos</h4>
+
+                <p>1 día antes</p>
+                <p>1 hora antes</p>
+                <p>15 minutos antes</p>
+
+                <small>
+                    Las notificaciones dependen de la
+                    configuración de tu dispositivo.
+                </small>
+
+            </div>
+
+            <p class="calendario-descripcion">
+                Los calendarios suscritos pueden actualizarse
+                cuando cambien las fechas, horarios o estadios.
+            </p>
+
+        </div>
+    `;
+
+    document.getElementById(
+        "calendario-nombre-equipo"
+    ).textContent = equipo.nombre;
+
+        contenido.querySelectorAll("[data-calendario]")
+        .forEach((boton) => {
+
+            boton.onclick = () => {
+
+                abrirCalendario(
+                    boton.dataset.calendario,
+                    equipo
+                );
+
+            };
+
+        });
+}
+
+// CONECTAR SERVICIOS DE CALENDARIO
+
+async function abrirCalendario(tipo, equipo) {
+
+    if (!equipo || !equipo.id) return;
+
+    const url = new URL(
+        "https://ijhupwjdfealqxfmbazh.supabase.co/functions/v1/calendario-equipo"
+    );
+
+    url.searchParams.set("equipo", equipo.id);
+
+    const enlace = url.toString();
+
+    if (tipo === "google") {
+
+        window.open(
+            "https://calendar.google.com/calendar/u/0/r/settings/addbyurl?cid=" +
+            encodeURIComponent(enlace),
+            "_blank",
+            "noopener,noreferrer"
+        );
+
+    } else if (tipo === "apple") {
+
+        window.location.href = enlace.replace(
+            "https://",
+            "webcal://"
+        );
+
+    } else if (tipo === "outlook") {
+
+        window.open(
+            "https://outlook.live.com/calendar/0/addcalendar",
+            "_blank",
+            "noopener,noreferrer"
+        );
+
+        try {
+
+            await navigator.clipboard.writeText(enlace);
+
+            alert(
+                "Enlace copiado. Selecciona Suscribirse desde la web y pega el enlace."
+            );
+
+        } catch {
+
+            window.prompt(
+                "Copia este enlace para suscribirte en Outlook:",
+                enlace
+            );
+
+        }
+
+    } else if (tipo === "ics") {
+
+        try {
+
+            const respuesta = await fetch(enlace);
+
+            if (!respuesta.ok) {
+                throw new Error("Calendario no disponible");
+            }
+
+            const archivo = await respuesta.blob();
+
+            const descarga = document.createElement("a");
+
+            descarga.href = URL.createObjectURL(archivo);
+
+            descarga.download =
+                "Futbol-Azul-" +
+                equipo.nombre.replace(/\s+/g, "-") +
+                "-PRUEBAS.ics";
+
+            document.body.appendChild(descarga);
+
+            descarga.click();
+
+            setTimeout(() => {
+                URL.revokeObjectURL(descarga.href);
+                descarga.remove();
+            }, 1000);
+
+        } catch {
+
+            alert(
+                "No se pudo descargar el calendario. Intenta nuevamente."
+            );
+
+        }
+
+    }
+
+}
