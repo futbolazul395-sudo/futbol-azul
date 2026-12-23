@@ -1140,3 +1140,161 @@ footer {
     }
 
 }
+
+/* ========================================
+   CALENDARIO INTELIGENTE - FÚTBOL AZUL
+======================================== */
+
+.calendario-inteligente {
+    background: #092D70;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 18px;
+    padding: 25px;
+    margin-top: 20px;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.calendario-icono {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.calendario-titulo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin: 0 0 8px;
+}
+
+.calendario-eslogan {
+    color: #00BFFF;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.calendario-descripcion {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.calendario-plataformas {
+    display: grid;
+    gap: 12px;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.boton-calendario {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 55px;
+    box-sizing: border-box;
+    padding: 15px 18px;
+    border: none;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #092D70;
+    font-family: 'Roboto', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.boton-calendario:hover {
+    background: #E5F2FF;
+    transform: translateY(-2px);
+}
+
+.boton-calendario:focus-visible {
+    outline: 3px solid #39FF14;
+    outline-offset: 3px;
+}
+
+.calendario-recordatorios {
+    background: #041638;
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 25px;
+    text-align: left;
+}
+
+.calendario-recordatorios h4 {
+    color: #FFFFFF;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 25px;
+    margin: 0 0 15px;
+}
+
+.calendario-recordatorios p {
+    color: #FFFFFF;
+    font-size: 15px;
+    margin: 10px 0;
+}
+
+.calendario-check {
+    color: #39FF14;
+    font-weight: 700;
+    margin-right: 8px;
+}
+
+.calendario-nota {
+    font-size: 12px;
+    color: #DCE8FF;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+/* AJUSTES PARA TELÉFONOS */
+
+@media (max-width: 600px) {
+
+    .calendario-inteligente {
+        padding: 18px 12px;
+    }
+
+    .calendario-titulo {
+        font-size: 30px;
+    }
+
+    .calendario-icono {
+        font-size: 40px;
+    }
+
+    .calendario-eslogan {
+        font-size: 15px;
+    }
+
+    .calendario-descripcion {
+        font-size: 14px;
+    }
+
+    .boton-calendario {
+        min-height: 55px;
+        font-size: 14px;
+        padding: 14px;
+    }
+
+    .calendario-recordatorios {
+        padding: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .boton-calendario {
+        transition: none;
+    }
+
+    .boton-calendario:hover {
+        transform: none;
+    }
+}
