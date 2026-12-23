@@ -808,9 +808,6 @@ document.querySelectorAll(".opcion-zona")
         const opcionesDisponibles = [
     "proximos-partidos"
 ];
-            "calendario-inteligente"
-        ];
-
         boton.disabled = !usuarioVotacion ||
             !equipo ||
             !opcionesDisponibles.includes(opcion);
