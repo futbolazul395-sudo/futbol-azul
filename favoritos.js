@@ -1173,7 +1173,7 @@ async function abrirCalendario(tipo, equipo) {
     if (!equipo || !equipo.id) return;
 
     const url = new URL(
-        "https://ijhupwjdfealqxfmbazh.supabase.co/functions/v1/calendario-equipo"
+        "https://avdxizfwvxsrlxpyosxb.supabase.co/functions/v1/calendario-equipo"
     );
 
     url.searchParams.set("equipo", equipo.id);
@@ -1238,10 +1238,9 @@ async function abrirCalendario(tipo, equipo) {
             descarga.href = URL.createObjectURL(archivo);
 
             descarga.download =
-                "Futbol-Azul-" +
-                equipo.nombre.replace(/\s+/g, "-") +
-                "-PRUEBAS.ics";
-
+    "Futbol-Azul-" +
+    equipo.nombre.replace(/\s+/g, "-") +
+    ".ics";
             document.body.appendChild(descarga);
 
             descarga.click();
